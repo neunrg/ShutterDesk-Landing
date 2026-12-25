@@ -1,0 +1,12 @@
+---
+// The horizontal logo in the header. The footer shows the same artwork again, very large.
+// Never narrower than 90 px.
+import { BLADE_A, BLADE_B, NAME_PATH } from '../logo.ts';
+---
+<svg viewBox="0 0 394 80" role="img" aria-label="Shutter Desk" class="h-[1.625rem] w-auto fill-logo sm:h-7">
+  <g id="logo">
+    <g transform="translate(-8 -8)"><path d={BLADE_A} /><path d={BLADE_B} /></g>
+    <path d={NAME_PATH} />
+  </g>
+  <circle cx="40" cy="40" r="12" class="fill-logo-focus" />
+</svg>

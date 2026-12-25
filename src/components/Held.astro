@@ -1,0 +1,10 @@
+---
+// A headline that ends in the point of the logo. Each sentence has its own line, and the last
+// word and the point never part. `open` leaves the point out.
+interface Props { text: string; open?: boolean }
+const { text, open = false } = Astro.props;
+const sentences = text.split(/(?<=\.) /);
+const words = sentences.pop()!.split(' ');
+const last = words.pop();
+---
+{sentences.map((sentence) => <><span class="block">{sentence}</span>{' '}</>)}{words.join(' ')} <span class="whitespace-nowrap">{last}{!open && <span aria-hidden="true" class="point"></span>}</span>

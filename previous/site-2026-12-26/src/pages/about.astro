@@ -1,0 +1,68 @@
+---
+import { CITY, REGION, SITE } from '../config.ts';
+import { ABOUT, PROMISES } from '../words.ts';
+import { graph, id, ORG, trail, WEBSITE } from '../seo.ts';
+import Button from '../components/Button.astro';
+import Closing from '../components/Closing.astro';
+import Desk from '../components/Desk.astro';
+import Opening from '../components/Opening.astro';
+import Page from '../layouts/Page.astro';
+const data = graph(ORG, WEBSITE, trail(['About', '/about/']), { '@type': 'AboutPage', '@id': `${SITE}/about/#page`, url: `${SITE}/about/`, name: ABOUT.title, description: ABOUT.description, about: id('org'), isPartOf: id('site'), inLanguage: 'en-IN' });
+---
+<Page title={ABOUT.title} description={ABOUT.description} data={data}>
+  <Opening title={ABOUT.headline} intro={ABOUT.intro} />
+
+  {/* The one idea of the page, drawn to scale: a moment, and everything around it. */}
+  <section aria-labelledby="scale" class="mx-auto max-w-6xl px-5 sm:px-8">
+    <div data-theme="dark" class="wash-ink rounded-[1.25rem] bg-ink px-6 py-10 text-foreground sm:px-12 sm:py-14">
+      <h2 id="scale" class="display text-3xl sm:text-4xl">What a studio is paid for, and what it does</h2>
+      <div aria-hidden="true" class="mt-10 flex h-20 items-stretch gap-[3px] sm:h-28">
+        {Array.from({ length: 60 }, (_, index) => <span class={`flex-1 rounded-[2px] ${index === 22 ? 'bg-golden-hour' : 'bg-blue-hour/45'} ${index % 2 && index !== 22 ? 'max-sm:hidden' : ''}`}></span>)}
+      </div>
+      <div class="mt-6 grid gap-x-12 gap-y-6 sm:grid-cols-2">
+        <p class="flex gap-3"><span aria-hidden="true" class="mt-1.5 size-3 shrink-0 rounded-badge bg-golden-hour"></span><span><strong class="font-semibold">The shoot.</strong> <span class="text-muted-foreground">The part everyone sees, and the part you love.</span></span></p>
+        <p class="flex gap-3"><span aria-hidden="true" class="mt-1.5 size-3 shrink-0 rounded-badge bg-blue-hour"></span><span><strong class="font-semibold">Everything else.</strong> <span class="text-muted-foreground">Calls, dates, promises, people, edits, albums, balances.</span></span></p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="why" class="mx-auto grid max-w-6xl gap-x-16 gap-y-10 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2">
+    <h2 id="why" class="display text-4xl sm:text-5xl">Why we are making it</h2>
+    <div class="space-y-5 text-lg leading-8 text-pretty text-muted-foreground">
+      <p>Good photographers rarely lose a client over a photograph. They lose one because a call was not returned, a date was taken twice, or an album came four months late.</p>
+      <p>The usual answer is to try harder: one more diary, one more sheet, one more group chat. It works until the season starts.</p>
+      <p class="text-foreground">We think a studio should be able to forget things safely, because something dependable is remembering them. That is all Shutter Desk is for.</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="name" class="bg-muted/60">
+    <div class="mx-auto grid max-w-6xl items-center gap-x-16 gap-y-12 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-2">
+      <div data-theme="dark" class="wash-ink overflow-hidden rounded-[1.25rem] bg-ink px-4 py-8 text-foreground"><Desk /></div>
+      <div>
+        <h2 id="name" class="display text-4xl sm:text-5xl">Two words, two halves of your day</h2>
+        <dl class="mt-8 divide-y divide-border border-y border-border">
+          <div class="py-5"><dt class="font-display text-xl font-semibold tracking-[-0.02em]">Shutter</dt><dd class="mt-1 text-pretty text-muted-foreground">The moment only you can catch. We stay out of it.</dd></div>
+          <div class="py-5"><dt class="font-display text-xl font-semibold tracking-[-0.02em]">Desk</dt><dd class="mt-1 text-pretty text-muted-foreground">The part that follows you home. We would like it to stop doing that.</dd></div>
+        </dl>
+        <div class="mt-8"><Button href="/brand/" look="line">See the idea behind the logo</Button></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="promises" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+    <h2 id="promises" class="display text-center text-4xl sm:text-5xl">What you can hold us to</h2>
+    <ul class="mt-12 grid overflow-hidden rounded-[1.25rem] border border-card-border bg-card sm:mt-16 sm:grid-cols-2">
+      {PROMISES.map(([title, text], index) => (
+        <li class={`p-7 sm:p-9 ${index ? 'max-sm:border-t' : ''} ${index % 2 ? 'sm:border-l' : ''} ${index > 1 ? 'sm:border-t' : ''} border-card-border`}>
+          <h3 class="text-xl font-semibold tracking-[-0.02em]">{title}</h3>
+          <p class="mt-1.5 max-w-sm text-pretty text-muted-foreground">{text}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="mt-16 flex flex-wrap items-center justify-between gap-6 rounded-[1.25rem] bg-muted px-7 py-8 sm:px-10">
+      <p class="font-display text-2xl font-semibold tracking-[-0.03em]">Made in {CITY}, {REGION}, India</p>
+      <Button href="/contact/" look="line">Contact us</Button>
+    </div>
+  </section>
+  <Closing />
+</Page>

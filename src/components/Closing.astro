@@ -1,0 +1,9 @@
+---
+import { SIGN_UP } from '../config.ts';
+import Button from './Button.astro';
+---
+<section aria-labelledby="closing" class="mx-auto max-w-6xl px-5 py-28 sm:px-8 sm:py-40">
+  <h2 id="closing" class="display max-w-4xl text-5xl sm:text-7xl">Your next shoot is a good place to start</h2>
+  <p class="mt-7 max-w-md text-lg text-pretty text-muted-foreground">Bring one real booking. See how it feels when nothing about it is only in your head.</p>
+  <div class="mt-9"><Button href={SIGN_UP}>Start free trial</Button></div>
+</section>

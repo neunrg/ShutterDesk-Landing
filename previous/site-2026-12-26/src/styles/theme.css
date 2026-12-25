@@ -1,0 +1,520 @@
+/* ==========================================================================
+   NateUI theme (nateui.com) — Tailwind CSS v4
+   --------------------------------------------------------------------------
+   Source of truth for how every page in this repo looks. Values copied from
+   the live NateUI theme, not guessed:
+     Inter, #fafafa page background, white cards with #ebebeb border,
+     #3380fa primary buttons, 36px controls,
+     0.5rem control radius, 0.75rem card/popover radius.
+
+   Rules for new UI:
+     1. Use semantic classes only: bg-background, text-foreground, bg-card,
+        border-border, bg-primary, text-muted-foreground, rounded-card,
+        shadow-popover, h-control-md, ...
+     2. Never hardcode a colour. Change it here, once.
+     3. Dark mode = the `dark:` variant (html[data-theme="dark"]).
+
+   Swapping in another NateUI theme: replace ONLY the "Palette" blocks inside
+   :root and [data-theme=dark]. The @theme inline section below maps names to
+   Tailwind classes and should stay as is.
+   ========================================================================== */
+
+@import "tailwindcss";
+
+/* Same switch NateUI uses: <html data-theme="light|dark">. */
+@custom-variant dark (&:where([data-theme=dark], [data-theme=dark] *));
+
+/* data-theme="light" on an element keeps it light inside a dark page (a printed sheet). */
+:root,
+[data-theme=light] {
+  /* ---- Palette: roles, light ---- */
+  --nui-font-family: var(--font-inter, Inter), ui-sans-serif, system-ui, sans-serif;
+  --nui-neutral-50: #fafafa;
+  --nui-neutral-100: #f3f3f3;
+  --nui-neutral-200: #ebebeb;
+  --nui-neutral-300: #dcdcdc;
+  --nui-neutral-400: #bdbdbd;
+  --nui-neutral-500: #696969;
+  --nui-neutral-600: #575757;
+  --nui-neutral-700: #454545;
+  --nui-neutral-800: #333;
+  --nui-neutral-900: #222;
+  --nui-neutral-950: #171717;
+  --nui-background: var(--nui-neutral-50);
+  --nui-canvas: var(--nui-card);
+  --nui-canvas-border: var(--nui-neutral-200);
+  --nui-foreground: var(--nui-neutral-900);
+  --nui-card: #fff;
+  --nui-card-foreground: var(--nui-neutral-900);
+  --nui-popover: #fff;
+  --nui-popover-foreground: var(--nui-neutral-900);
+  --nui-muted: var(--nui-neutral-100);
+  --nui-muted-foreground: var(--nui-neutral-500);
+  --nui-border: var(--nui-neutral-200);
+  --nui-tag: var(--nui-neutral-100);
+  --nui-card-border: var(--nui-neutral-200);
+  --nui-tag-border: var(--nui-neutral-200);
+  --nui-input: var(--nui-neutral-300);
+  --nui-ring: var(--nui-primary);
+  --nui-overlay: #0a0a0a99;
+  --nui-inverse: var(--nui-neutral-900);
+  --nui-inverse-foreground: #fff;
+  --nui-control: #fff;
+  --nui-control-foreground: var(--nui-neutral-900);
+  --nui-control-border: var(--nui-neutral-300);
+  --nui-control-focus: var(--nui-ring);
+  --nui-control-hover: var(--nui-neutral-100);
+  --nui-control-active: var(--nui-neutral-100);
+  --nui-control-disabled: var(--nui-neutral-100);
+  --nui-control-disabled-foreground: #17171766;
+  /* NateUI ships #3380fa; one step darker so white button text passes 4.5:1. */
+  --nui-primary: #286ee6;
+  --nui-primary-foreground: #fff;
+  --nui-primary-hover: #2163d4;
+  --nui-primary-active: #1b56bd;
+  --nui-primary-soft: #3380fa1a;
+  --nui-primary-soft-foreground: #1c5fc9;
+  --nui-secondary: var(--nui-neutral-100);
+  --nui-secondary-foreground: var(--nui-neutral-900);
+  --nui-secondary-hover: var(--nui-neutral-200);
+  --nui-secondary-active: var(--nui-neutral-300);
+  --nui-secondary-soft: #1717170d;
+  --nui-accent: var(--nui-neutral-100);
+  --nui-accent-foreground: var(--nui-neutral-800);
+  --nui-accent-hover: var(--nui-neutral-200);
+  --nui-accent-active: var(--nui-neutral-300);
+  --nui-destructive: #e5202d;
+  --nui-destructive-foreground: #fff;
+  --nui-destructive-soft: #eb41371a;
+  --nui-destructive-soft-foreground: #c51622;
+  --nui-success: #00a656;
+  --nui-success-foreground: #fff;
+  --nui-success-soft: #00a6561f;
+  --nui-success-soft-foreground: #047a42;
+  --nui-warning: #f59e0b;
+  --nui-warning-foreground: #5c3a12;
+  --nui-warning-soft: #f59e0b29;
+  --nui-warning-soft-foreground: #8a5300;
+  --nui-info: #3380fa;
+  --nui-info-foreground: #fff;
+  --nui-info-soft: #17a5fb29;
+  --nui-info-soft-foreground: #1c5fc9;
+  --nui-radius-xs: .125rem;
+  --nui-radius-sm: .25rem;
+  --nui-radius-md: .375rem;
+  --nui-radius-lg: .5rem;
+  --nui-radius-xl: .75rem;
+  --nui-radius-2xl: 1rem;
+  --nui-radius-canvas: var(--nui-radius-xl);
+  --nui-radius-control: var(--nui-radius-lg);
+  --nui-radius-control-sm: var(--nui-radius-md);
+  --nui-radius-card: var(--nui-radius-xl);
+  --nui-radius-popover: var(--nui-radius-xl);
+  --nui-radius-overlay: var(--nui-radius-2xl);
+  --nui-radius-tag: var(--nui-radius-md);
+  --nui-radius-badge: 9999px;
+  --nui-shadow-canvas: 0 1px 2px 0 #0b0b0b0a;
+  --nui-shadow-card: 0 1px 2px 0 #0b0b0b0f;
+  --nui-shadow-control: 0 0 #0000;
+  --nui-shadow-popover: 0px 12px 16px -4px #00000014,0px 4px 6px -2px #00000008,0px 2px 2px -1px #0000000a;
+  --nui-shadow-dialog: 0 0 0 1px #00000005,0 1px 1px -.5px #00000005,0 3px 3px -1.5px #00000005,0 6px 6px -3px #00000005,0 12px 12px -6px #0000000a,0 24px 24px -12px #0000000a,0 4px 32px 1px #0003;
+  --nui-shadow-drawer: 0 24px 64px -12px #0a0d123d,0 0 0 1px #0a0d120a;
+  --nui-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --nui-shadow-focus: 0 0 0 3px #3380fa33;
+  --nui-shadow-inset-active: inset 0 0 0 1px #0a0d120f,inset 0 1px 1px #0a0d120a;
+  --nui-control-size-sm: calc(var(--spacing) * 8);
+  --nui-control-size-md: calc(var(--spacing) * 9);
+  --nui-control-size-lg: calc(var(--spacing) * 12);
+  --nui-field-x-sm: .75rem;
+  --nui-field-x-md: 1rem;
+  --nui-field-x-lg: 2rem;
+  --nui-overlay-gap: .5rem;
+  --nui-z-sticky: 1020;
+  --nui-z-overlay: 1100;
+  --nui-z-popover: 1100;
+  --nui-z-dropdown: 1100;
+  --nui-z-modal: 1100;
+  --nui-z-toast: 1200;
+  --nui-z-tooltip: 1300;
+
+  /* ---- The logo (shutter-desk-logo/README.txt): ink and focus green ---- */
+  --nui-logo: var(--nui-neutral-950);
+  --nui-logo-focus: #12b76a;
+
+  /* ---- Palette: brand accents ---- */
+  --nui-palette-emerald-solid: #00c27f;
+  --nui-palette-emerald-foreground: var(--nui-neutral-100);
+  --nui-palette-emerald-soft: #09e33830;
+  --nui-palette-emerald-soft-foreground: #1e7151;
+  --nui-palette-rose-solid: #f35084;
+  --nui-palette-rose-foreground: var(--nui-neutral-100);
+  --nui-palette-rose-soft: #fb576738;
+  --nui-palette-rose-soft-foreground: #981847;
+  --nui-palette-blue-solid: #286cf0;
+  --nui-palette-blue-foreground: var(--nui-neutral-100);
+  --nui-palette-blue-soft: #186bfb1a;
+  --nui-palette-blue-soft-foreground: #314c89;
+  --nui-palette-cyan-solid: #05aed3;
+  --nui-palette-cyan-foreground: var(--nui-neutral-100);
+  --nui-palette-cyan-soft: #0cc5f738;
+  --nui-palette-cyan-soft-foreground: #226f81;
+  --nui-palette-orange-solid: #ff6a55;
+  --nui-palette-orange-foreground: var(--nui-neutral-100);
+  --nui-palette-orange-soft: #f976134d;
+  --nui-palette-orange-soft-foreground: #9f2f00;
+  --nui-palette-red-solid: #fe555d;
+  --nui-palette-red-foreground: var(--nui-neutral-100);
+  --nui-palette-red-soft: #e526102e;
+  --nui-palette-red-soft-foreground: #770c19;
+  --nui-palette-purple-solid: #8361cd;
+  --nui-palette-purple-foreground: var(--nui-primary-100);
+  --nui-palette-purple-soft: #44238e17;
+  --nui-palette-purple-soft-foreground: #44238e;
+  --nui-palette-yellow-solid: #f3bd31;
+  --nui-palette-yellow-foreground: var(--nui-neutral-100);
+  --nui-palette-yellow-soft: #f5c10d45;
+  --nui-palette-yellow-soft-foreground: #705611;
+  --nui-palette-lime-solid: #84cc16;
+  --nui-palette-lime-foreground: var(--nui-neutral-100);
+  --nui-palette-lime-soft: #d0f72f4d;
+  --nui-palette-lime-soft-foreground: #516412;
+  --nui-palette-gray-solid: var(--nui-neutral-300);
+  --nui-palette-gray-foreground: var(--nui-neutral-100);
+  --nui-palette-gray-soft: var(--nui-neutral-200);
+  --nui-palette-gray-soft-foreground: var(--nui-neutral-500);
+
+  /* ---- Palette: charts ---- */
+  --nui-chart-1: var(--nui-primary);
+  --nui-chart-2: var(--nui-palette-purple-solid);
+  --nui-chart-3: var(--nui-palette-emerald-solid);
+  --nui-chart-4: var(--nui-palette-yellow-solid);
+  --nui-chart-5: var(--nui-palette-red-solid);
+  --nui-chart-6: var(--nui-palette-orange-solid);
+  --nui-chart-7: var(--nui-palette-cyan-solid);
+  --nui-chart-8: var(--nui-palette-rose-solid);
+  --nui-chart-9: var(--nui-palette-lime-solid);
+  --nui-chart-10: var(--nui-palette-gray-solid);
+
+  /* ---- nateui.com marketing palette (nuip-*) ---- */
+  --nuip-neutral-50: #fcfdfe;
+  --nuip-neutral-100: #f5f5f5;
+  --nuip-neutral-200: #ebebeb;
+  --nuip-neutral-300: #ccd2dc;
+  --nuip-neutral-400: #b6bfcc;
+  --nuip-neutral-500: #98a1b1;
+  --nuip-neutral-600: #646e80;
+  --nuip-neutral-700: #495463;
+  --nuip-neutral-800: #333a45;
+  --nuip-neutral-900: #0a0d12;
+  --nuip-neutral-950: #05070a;
+  --nuip-background: #fff;
+  --nuip-foreground: #0a0d12;
+  --nuip-border: #ebebeb;
+  --nuip-muted-foreground: #646e80;
+  --nuip-primary: #0a0d12;
+  --nuip-primary-foreground: #fcfdfe;
+  --nuip-control: #f5f5f5;
+  --nuip-secondary: #2563eb;
+
+  color-scheme: light;
+}
+
+[data-theme=dark] {
+  /* ---- Palette: dark (only values that differ from light) ---- */
+  --nui-logo: var(--nui-neutral-100);
+  --nui-logo-focus: #3ddc97;
+  --nui-background: #121212;
+  --nui-canvas: #191919;
+  --nui-canvas-border: #2a2a2a;
+  --nui-foreground: var(--nui-neutral-100);
+  --nui-card: var(--nui-neutral-900);
+  --nui-card-foreground: var(--nui-neutral-100);
+  --nui-popover: var(--nui-neutral-900);
+  --nui-popover-foreground: var(--nui-neutral-100);
+  --nui-muted: #2b2b2b;
+  --nui-muted-foreground: var(--nui-neutral-400);
+  --nui-border: #303030;
+  --nui-tag: var(--nui-neutral-800);
+  --nui-card-border: #303030;
+  --nui-tag-border: var(--nui-neutral-800);
+  --nui-input: var(--nui-neutral-600);
+  --nui-ring: var(--nui-primary-hover);
+  --nui-overlay: #0000008c;
+  --nui-inverse: #fff;
+  --nui-inverse-foreground: var(--nui-neutral-950);
+  --nui-control: #ffffff0a;
+  --nui-control-foreground: var(--nui-neutral-100);
+  --nui-control-border: #ffffff1f;
+  --nui-control-hover: var(--nui-neutral-800);
+  --nui-control-active: var(--nui-neutral-700);
+  --nui-control-disabled: #ffffff0d;
+  --nui-control-disabled-foreground: #f5f5f52e;
+  --nui-primary-soft: #3380fa2e;
+  --nui-primary-soft-foreground: #9cc3ff;
+  --nui-success-soft-foreground: #6fdca6;
+  --nui-warning-soft-foreground: #f8c266;
+  --nui-destructive: #f2404c;
+  --nui-destructive-soft-foreground: #ff9aa1;
+  --nui-secondary: color-mix(in srgb,var(--nui-neutral-800) 81%,#000 19%);
+  --nui-secondary-foreground: var(--nui-neutral-100);
+  --nui-secondary-hover: var(--nui-neutral-700);
+  --nui-secondary-active: var(--nui-neutral-600);
+  --nui-secondary-soft: #ffffff1a;
+  --nui-accent: var(--nui-secondary);
+  --nui-accent-foreground: var(--nui-neutral-100);
+  --nui-accent-hover: var(--nui-neutral-800);
+  --nui-accent-active: var(--nui-neutral-800);
+  --nui-destructive-soft: #eb413729;
+  --nui-palette-purple-foreground: var(--nui-neutral-100);
+  --nui-success-soft: #00a65629;
+  --nui-warning-soft: #f59e0b2e;
+  --nui-info-soft: #3380fa29;
+  --nui-info-soft-foreground: #9cc3ff;
+  --nui-palette-emerald-soft: #09e33838;
+  --nui-palette-emerald-soft-foreground: #9aebcc;
+  --nui-palette-rose-soft-foreground: #f5c5d7;
+  --nui-palette-blue-soft: #2336568f;
+  --nui-palette-blue-soft-foreground: #bfd2fb;
+  --nui-palette-cyan-soft-foreground: #a9e5f3;
+  --nui-palette-orange-soft: #f9761336;
+  --nui-palette-orange-soft-foreground: #f7cbb8;
+  --nui-palette-red-soft: #873e3640;
+  --nui-palette-red-soft-foreground: #f9ced3;
+  --nui-palette-purple-soft: #44238e91;
+  --nui-palette-purple-soft-foreground: #ddd0fb;
+  --nui-palette-yellow-soft-foreground: #f5dd9c;
+  --nui-palette-lime-soft-foreground: #f2ffbc;
+  --nui-palette-gray-solid: var(--nui-neutral-700);
+  --nui-palette-gray-soft: var(--nui-neutral-500);
+  --nui-palette-gray-soft-foreground: var(--nui-neutral-100);
+  --nui-shadow-card: none;
+  --nui-shadow-popover: 0 24px 48px -12px #00000073,0 0 0 1px #ffffff12;
+  --nui-shadow-dialog: 0 24px 64px -12px #0000008f,0 0 0 1px #ffffff12;
+  --nui-shadow-drawer: 0 24px 64px -12px #0000008f,0 0 0 1px #ffffff12;
+  --nui-shadow-focus: 0 0 0 4px #3380fa4d;
+  --nui-shadow-inset-active: inset 0 -2px 1px #0006,inset 0 1px 1px #ffffff1c;
+
+  color-scheme: dark;
+}
+
+/* --------------------------------------------------------------------------
+   Token -> Tailwind class mapping. Do not edit when re-theming.
+   -------------------------------------------------------------------------- */
+@theme inline {
+  --font-sans: var(--nui-font-family);
+  --font-mono: var(--font-geist-mono, ui-monospace), SFMono-Regular, Menlo, monospace;
+  --breakpoint-xs: 36rem;
+
+  --color-logo: var(--nui-logo);
+  --color-logo-focus: var(--nui-logo-focus);
+  --color-background: var(--nui-background);
+  --color-canvas: var(--nui-canvas);
+  --color-canvas-border: var(--nui-canvas-border);
+  --color-foreground: var(--nui-foreground);
+  --color-card: var(--nui-card);
+  --color-card-foreground: var(--nui-card-foreground);
+  --color-popover: var(--nui-popover);
+  --color-popover-foreground: var(--nui-popover-foreground);
+  --color-muted: var(--nui-muted);
+  --color-muted-foreground: var(--nui-muted-foreground);
+  --color-border: var(--nui-border);
+  --color-tag: var(--nui-tag);
+  --color-card-border: var(--nui-card-border);
+  --color-tag-border: var(--nui-tag-border);
+  --color-input: var(--nui-input);
+  --color-ring: var(--nui-ring);
+  --color-overlay: var(--nui-overlay);
+  --color-inverse: var(--nui-inverse);
+  --color-inverse-foreground: var(--nui-inverse-foreground);
+  --color-control: var(--nui-control);
+  --color-control-foreground: var(--nui-control-foreground);
+  --color-control-border: var(--nui-control-border);
+  --color-control-focus: var(--nui-control-focus);
+  --color-control-hover: var(--nui-control-hover);
+  --color-control-active: var(--nui-control-active);
+  --color-control-disabled: var(--nui-control-disabled);
+  --color-control-disabled-foreground: var(--nui-control-disabled-foreground);
+  --color-primary: var(--nui-primary);
+  --color-primary-foreground: var(--nui-primary-foreground);
+  --color-primary-hover: var(--nui-primary-hover);
+  --color-primary-active: var(--nui-primary-active);
+  --color-primary-soft: var(--nui-primary-soft);
+  --color-primary-soft-foreground: var(--nui-primary-soft-foreground);
+  --color-secondary: var(--nui-secondary);
+  --color-secondary-foreground: var(--nui-secondary-foreground);
+  --color-secondary-hover: var(--nui-secondary-hover);
+  --color-secondary-active: var(--nui-secondary-active);
+  --color-secondary-soft: var(--nui-secondary-soft);
+  --color-accent: var(--nui-accent);
+  --color-accent-foreground: var(--nui-accent-foreground);
+  --color-destructive: var(--nui-destructive);
+  --color-destructive-foreground: var(--nui-destructive-foreground);
+  --color-destructive-soft: var(--nui-destructive-soft);
+  --color-destructive-soft-foreground: var(--nui-destructive-soft-foreground);
+  --color-success: var(--nui-success);
+  --color-success-foreground: var(--nui-success-foreground);
+  --color-success-soft: var(--nui-success-soft);
+  --color-success-soft-foreground: var(--nui-success-soft-foreground);
+  --color-warning: var(--nui-warning);
+  --color-warning-foreground: var(--nui-warning-foreground);
+  --color-warning-soft: var(--nui-warning-soft);
+  --color-warning-soft-foreground: var(--nui-warning-soft-foreground);
+  --color-info: var(--nui-info);
+  --color-info-foreground: var(--nui-info-foreground);
+  --color-info-soft: var(--nui-info-soft);
+  --color-info-soft-foreground: var(--nui-info-soft-foreground);
+  --color-palette-emerald: var(--nui-palette-emerald-solid);
+  --color-palette-emerald-foreground: var(--nui-palette-emerald-foreground);
+  --color-palette-emerald-soft: var(--nui-palette-emerald-soft);
+  --color-palette-emerald-soft-foreground: var(--nui-palette-emerald-soft-foreground);
+  --color-palette-rose: var(--nui-palette-rose-solid);
+  --color-palette-rose-foreground: var(--nui-palette-rose-foreground);
+  --color-palette-rose-soft: var(--nui-palette-rose-soft);
+  --color-palette-rose-soft-foreground: var(--nui-palette-rose-soft-foreground);
+  --color-palette-blue: var(--nui-palette-blue-solid);
+  --color-palette-blue-foreground: var(--nui-palette-blue-foreground);
+  --color-palette-blue-soft: var(--nui-palette-blue-soft);
+  --color-palette-blue-soft-foreground: var(--nui-palette-blue-soft-foreground);
+  --color-palette-cyan: var(--nui-palette-cyan-solid);
+  --color-palette-cyan-foreground: var(--nui-palette-cyan-foreground);
+  --color-palette-cyan-soft: var(--nui-palette-cyan-soft);
+  --color-palette-cyan-soft-foreground: var(--nui-palette-cyan-soft-foreground);
+  --color-palette-orange: var(--nui-palette-orange-solid);
+  --color-palette-orange-foreground: var(--nui-palette-orange-foreground);
+  --color-palette-orange-soft: var(--nui-palette-orange-soft);
+  --color-palette-orange-soft-foreground: var(--nui-palette-orange-soft-foreground);
+  --color-palette-red: var(--nui-palette-red-solid);
+  --color-palette-red-foreground: var(--nui-palette-red-foreground);
+  --color-palette-red-soft: var(--nui-palette-red-soft);
+  --color-palette-red-soft-foreground: var(--nui-palette-red-soft-foreground);
+  --color-palette-purple: var(--nui-palette-purple-solid);
+  --color-palette-purple-foreground: var(--nui-palette-purple-foreground);
+  --color-palette-purple-soft: var(--nui-palette-purple-soft);
+  --color-palette-purple-soft-foreground: var(--nui-palette-purple-soft-foreground);
+  --color-palette-yellow: var(--nui-palette-yellow-solid);
+  --color-palette-yellow-foreground: var(--nui-palette-yellow-foreground);
+  --color-palette-yellow-soft: var(--nui-palette-yellow-soft);
+  --color-palette-yellow-soft-foreground: var(--nui-palette-yellow-soft-foreground);
+  --color-palette-lime: var(--nui-palette-lime-solid);
+  --color-palette-lime-foreground: var(--nui-palette-lime-foreground);
+  --color-palette-lime-soft: var(--nui-palette-lime-soft);
+  --color-palette-lime-soft-foreground: var(--nui-palette-lime-soft-foreground);
+  --color-palette-gray: var(--nui-palette-gray-solid);
+  --color-palette-gray-foreground: var(--nui-palette-gray-foreground);
+  --color-palette-gray-soft: var(--nui-palette-gray-soft);
+  --color-palette-gray-soft-foreground: var(--nui-palette-gray-soft-foreground);
+  --color-chart-1: var(--nui-chart-1);
+  --color-chart-2: var(--nui-chart-2);
+  --color-chart-3: var(--nui-chart-3);
+  --color-chart-4: var(--nui-chart-4);
+  --color-chart-5: var(--nui-chart-5);
+  --color-chart-6: var(--nui-chart-6);
+  --color-chart-7: var(--nui-chart-7);
+  --color-chart-8: var(--nui-chart-8);
+  --color-chart-9: var(--nui-chart-9);
+  --color-chart-10: var(--nui-chart-10);
+  --radius-canvas: var(--nui-radius-canvas);
+  --radius-control: var(--nui-radius-control);
+  --radius-control-sm: var(--nui-radius-control-sm);
+  --radius-card: var(--nui-radius-card);
+  --radius-popover: var(--nui-radius-popover);
+  --radius-overlay: var(--nui-radius-overlay);
+  --radius-tag: var(--nui-radius-tag);
+  --radius-badge: var(--nui-radius-badge);
+  --shadow-canvas: var(--nui-shadow-canvas);
+  --shadow-card: var(--nui-shadow-card);
+  --shadow-control: var(--nui-shadow-control);
+  --shadow-popover: var(--nui-shadow-popover);
+  --shadow-dialog: var(--nui-shadow-dialog);
+  --shadow-drawer: var(--nui-shadow-drawer);
+  --shadow-focus: var(--nui-shadow-focus);
+  --shadow-inset-active: var(--nui-shadow-inset-active);
+  --spacing-control-sm: var(--nui-control-size-sm);
+  --spacing-control-md: var(--nui-control-size-md);
+  --spacing-control-lg: var(--nui-control-size-lg);
+  --spacing-control: var(--nui-control-size-md);
+  --spacing-field-x-sm: var(--nui-field-x-sm);
+  --spacing-field-x-md: var(--nui-field-x-md);
+  --spacing-field-x-lg: var(--nui-field-x-lg);
+  --spacing-overlay-gap: var(--nui-overlay-gap);
+  --z-index-dropdown: var(--nui-z-dropdown);
+  --z-index-sticky: var(--nui-z-sticky);
+  --z-index-popover: var(--nui-z-popover);
+  --z-index-overlay: var(--nui-z-overlay);
+  --z-index-modal: var(--nui-z-modal);
+  --z-index-toast: var(--nui-z-toast);
+  --z-index-tooltip: var(--nui-z-tooltip);
+
+  --container-3xs: 16rem; --container-2xs: 18rem; --container-xs: 20rem;
+  --container-sm: 24rem;  --container-md: 28rem;  --container-lg: 32rem;
+  --container-xl: 36rem;  --container-2xl: 42rem; --container-3xl: 48rem;
+  --container-4xl: 56rem; --container-5xl: 64rem; --container-6xl: 72rem;
+  --container-7xl: 80rem;
+
+  --text-xs: .75rem;   --text-xs--line-height: 1rem;
+  --text-sm: .875rem;  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;   --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem; --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;  --text-2xl--line-height: 2rem;
+  --text-3xl: 1.875rem;--text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem; --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;    --text-5xl--line-height: 1;
+  --text-6xl: 3.75rem; --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;  --text-7xl--line-height: 1;
+  --text-8xl: 6rem;    --text-8xl--line-height: 1;
+  --text-9xl: 8rem;    --text-9xl--line-height: 1;
+}
+
+@layer base {
+  * { border-color: var(--color-border); }
+
+  html { -webkit-text-size-adjust: 100%; }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection { background-color: var(--color-primary-soft); }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Landing page only. Everything above is the app's theme, copied as it is.
+   Blue hour and golden hour: the two lights a photographer waits for.
+   -------------------------------------------------------------------------- */
+:root {
+  --font-inter: 'Inter Variable';
+  --land-ink: #0c0e13;       /* dark sections, in both themes */
+  --land-ink-raised: #14171e;
+  --land-film: #060607;
+  --land-paper: #f3efe6;     /* light through the film: same as scripts/frames.mjs */
+  --land-blue: #286ee6;
+  --land-gold: #f2952d;
+  --land-lock: var(--nui-logo-focus); /* a camera that found focus: the dot of the logo */
+}
+/* The page itself is always light; dark marks a section, never a choice of the visitor. */
+[data-theme=dark] {
+  --land-blue: #5b95ff;
+  --land-gold: #ffb057;
+  --land-lock: var(--nui-logo-focus);
+}
+@theme inline {
+  --font-display: 'Host Grotesk Variable', var(--nui-font-family);
+  --color-ink: var(--land-ink);
+  --color-ink-raised: var(--land-ink-raised);
+  --color-film: var(--land-film);
+  --color-paper: var(--land-paper);
+  --color-blue-hour: var(--land-blue);
+  --color-golden-hour: var(--land-gold);
+  --color-lock: var(--land-lock);
+}

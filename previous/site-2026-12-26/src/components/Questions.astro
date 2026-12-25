@@ -1,0 +1,21 @@
+---
+import { QUESTIONS } from '../words.ts';
+import Icon from './Icon.astro';
+---
+<section id="questions" class="mx-auto grid max-w-6xl scroll-mt-0 gap-x-16 gap-y-10 px-5 py-24 sm:px-8 sm:py-32 lg:grid-cols-[1fr_1.4fr]">
+  <div class="lg:sticky lg:top-28 lg:self-start">
+    <h2 class="display text-4xl sm:text-5xl">Before you ask</h2>
+    <p class="mt-5 max-w-xs text-lg text-pretty text-muted-foreground">Something else? <a href="/contact/" class="font-medium text-primary-soft-foreground underline underline-offset-4">Ask us</a>. A person answers.</p>
+  </div>
+  <div class="divide-y divide-border border-y border-border">
+    {QUESTIONS.map(([question, answer], index) => (
+      <details class="group" open={index === 0}>
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 rounded-control py-5 [&::-webkit-details-marker]:hidden">
+          <h3 class="text-lg font-semibold tracking-[-0.01em] text-pretty">{question}</h3>
+          <span class="grid size-8 shrink-0 place-items-center rounded-badge bg-muted"><Icon name="plus" class="size-4 transition-transform duration-200 group-open:rotate-45" /></span>
+        </summary>
+        <p class="max-w-xl pb-6 text-base leading-7 text-pretty text-muted-foreground">{answer}</p>
+      </details>
+    ))}
+  </div>
+</section>

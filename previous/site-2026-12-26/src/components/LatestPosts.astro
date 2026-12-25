@@ -1,0 +1,15 @@
+---
+import { posts } from '../posts.ts';
+import Button from './Button.astro';
+import PostCard from './PostCard.astro';
+const latest = (await posts()).slice(0, 3);
+---
+<section aria-labelledby="latest" class="border-t border-border">
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+    <div class="flex flex-wrap items-end justify-between gap-6">
+      <h2 id="latest" class="display max-w-lg text-4xl sm:text-5xl">Good to know before the next season</h2>
+      <Button href="/blog/" look="line">All articles</Button>
+    </div>
+    <div class="mt-12 grid gap-x-6 gap-y-12 sm:mt-16 md:grid-cols-3">{latest.map((post) => <PostCard post={post} level="h3" />)}</div>
+  </div>
+</section>

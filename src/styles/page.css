@@ -1,0 +1,45 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/host-grotesk/wght.css';
+@import './theme.css';
+@import './motion.css';
+@source not '../../previous';
+@source not '../../README.md';
+
+/* What Tailwind classes cannot say. Colours come from theme.css. */
+@layer base {
+  html { scroll-padding-top: 4rem; color-scheme: light; }
+  body { font-size: 1rem; background-color: var(--land-paper); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@layer components {
+  /* Host Grotesk for what matters: headlines only, set tight, never in capitals. */
+  .display { font-family: var(--font-display); font-weight: 600; letter-spacing: -0.045em; --tw-leading: 1; line-height: 1; text-wrap: balance; }
+
+  /* The point of the logo as a full stop. One headline a page has it. */
+  .point { display: inline-block; width: 0.19em; height: 0.19em; margin-left: 0.07em; border-radius: 50%; background-color: var(--color-logo-focus); }
+}
+
+/* An article. */
+.prose { font-size: 1.125rem; line-height: 1.75; color: var(--color-foreground); }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { scroll-margin-top: 1.5rem; margin-top: 2.2em; font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+.prose h2 + * { margin-top: 0.8em; }
+.prose a { font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
+.prose strong { font-weight: 600; }
+.prose :is(ul, ol) { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { padding-left: 0.25em; }
+.prose li + li { margin-top: 0.6em; }
+.prose li::marker { color: var(--color-muted-foreground); }
+.prose blockquote { font-size: 1.25rem; line-height: 1.6; padding-inline: 1.5rem; color: var(--color-muted-foreground); }
+.prose table { display: block; overflow-x: auto; border-block: 1px solid var(--color-border); font-size: 1rem; }
+.prose :is(th, td) { padding: 0.75rem 1.5rem 0.75rem 0; text-align: left; vertical-align: top; min-width: 7.5rem; }
+.prose th { font-weight: 600; }
+.prose tbody tr { border-top: 1px solid var(--color-border); }
+@media (max-width: 40rem) {
+  .prose :is(th, td) { min-width: 0; padding-right: 1rem; font-size: 0.9375rem; line-height: 1.5; }
+  .prose :is(th, td):last-child { padding-right: 0; }
+}

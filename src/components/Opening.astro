@@ -1,0 +1,11 @@
+---
+// The top of every inner page. `lost` leaves the point out: nothing was found.
+import Held from './Held.astro';
+interface Props { title: string; intro?: string; lost?: boolean }
+const { title, intro, lost = false } = Astro.props;
+---
+<section class="mx-auto max-w-6xl px-5 pt-32 pb-16 sm:px-8 sm:pt-44 sm:pb-24">
+  <h1 class="display max-w-5xl text-[2.75rem] sm:text-7xl lg:text-8xl"><Held text={title} open={lost} /></h1>
+  {intro && <p class="mt-8 max-w-xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl sm:leading-8">{intro}</p>}
+  <slot />
+</section>

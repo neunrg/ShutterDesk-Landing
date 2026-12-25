@@ -1,0 +1,36 @@
+---
+import { SITE } from '../config.ts';
+import { DESCRIPTION, KINDS, NAME, QUESTIONS, TITLE } from '../words.ts';
+import { graph, id, ORG, WEBSITE } from '../seo.ts';
+import Closing from '../components/Closing.astro';
+import Focus from '../components/Focus.astro';
+import GetBack from '../components/GetBack.astro';
+import Hero from '../components/Hero.astro';
+import Idea from '../components/Idea.astro';
+import Kinds from '../components/Kinds.astro';
+import LatestPosts from '../components/LatestPosts.astro';
+import Questions from '../components/Questions.astro';
+import Trial from '../components/Trial.astro';
+import Page from '../layouts/Page.astro';
+
+const image = `${SITE}/og.png`;
+// No `offers` and no rating: there is no price yet, and nobody has reviewed it.
+const data = graph(
+  ORG,
+  WEBSITE,
+  { '@type': 'WebPage', ...id('page'), url: `${SITE}/`, name: TITLE, description: DESCRIPTION, isPartOf: id('site'), about: id('app'), primaryImageOfPage: { '@type': 'ImageObject', url: image, width: 1200, height: 630 }, inLanguage: 'en-IN' },
+  { '@type': 'SoftwareApplication', ...id('app'), name: NAME, url: `${SITE}/`, description: DESCRIPTION, applicationCategory: 'BusinessApplication', applicationSubCategory: 'Photography studio management', operatingSystem: 'Any (web browser)', image, audience: { '@type': 'BusinessAudience', audienceType: KINDS.map(({ name }) => name).join(', ') }, publisher: id('org') },
+  { '@type': 'FAQPage', ...id('questions'), isPartOf: id('page'), mainEntity: QUESTIONS.map(([name, text]) => ({ '@type': 'Question', name, acceptedAnswer: { '@type': 'Answer', text } })) },
+);
+---
+<Page title={TITLE} description={DESCRIPTION} data={data}>
+  <Hero />
+  <Idea />
+  <Focus />
+  <Kinds />
+  <GetBack />
+  <Trial />
+  <Questions />
+  <LatestPosts />
+  <Closing />
+</Page>

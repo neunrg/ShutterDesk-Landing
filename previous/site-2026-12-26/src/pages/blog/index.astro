@@ -1,0 +1,23 @@
+---
+import { SITE } from '../../config.ts';
+import { BLOG } from '../../words.ts';
+import { graph, id, ORG, trail, WEBSITE } from '../../seo.ts';
+import { posts } from '../../posts.ts';
+import Closing from '../../components/Closing.astro';
+import Opening from '../../components/Opening.astro';
+import PostCard from '../../components/PostCard.astro';
+import Page from '../../layouts/Page.astro';
+const [newest, ...others] = await posts();
+const data = graph(ORG, WEBSITE, trail(['Blog', '/blog/']), {
+  '@type': 'Blog', '@id': `${SITE}/blog/#blog`, url: `${SITE}/blog/`, name: BLOG.title, description: BLOG.description, publisher: id('org'), inLanguage: 'en-IN',
+  blogPost: [newest, ...others].map((post) => ({ '@type': 'BlogPosting', '@id': `${SITE}/blog/${post.id}/#post`, headline: post.data.title, url: `${SITE}/blog/${post.id}/`, datePublished: post.data.date.toISOString().slice(0, 10) })),
+});
+---
+<Page title={BLOG.title} description={BLOG.description} data={data}>
+  <Opening title={BLOG.headline} intro={BLOG.intro} />
+  <div class="mx-auto max-w-6xl px-5 pb-24 sm:px-8 sm:pb-32">
+    <PostCard post={newest} wide />
+    <div class="mt-16 grid gap-x-6 gap-y-14 border-t border-border pt-16 sm:grid-cols-2 lg:grid-cols-6">{others.map((post, index) => <div class={index < 2 ? 'lg:col-span-3' : 'lg:col-span-2'}><PostCard post={post} /></div>)}</div>
+  </div>
+  <Closing />
+</Page>

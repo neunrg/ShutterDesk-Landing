@@ -1,0 +1,10 @@
+---
+// `solid` is blue, the one thing to press. `line` is the quiet one beside it.
+interface Props { href: string; look?: 'solid' | 'line'; small?: boolean; class?: string }
+const { href, look = 'solid', small = false, class: extra = '' } = Astro.props;
+const LOOKS = {
+  solid: 'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active',
+  line: 'border border-current/25 text-foreground hover:border-current/60',
+};
+---
+<a href={href} class={`aim relative inline-flex items-center justify-center gap-2 rounded-control font-semibold whitespace-nowrap transition-colors ${small ? 'h-9 px-4 text-sm' : 'h-12 px-6 text-base'} ${LOOKS[look]} ${extra}`}><slot /></a>

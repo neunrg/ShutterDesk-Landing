@@ -1,0 +1,12 @@
+---
+import { posts } from '../posts.ts';
+import PostRow from './PostRow.astro';
+const latest = (await posts()).slice(0, 3);
+---
+<section aria-labelledby="latest" class="bg-card">
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+    <h2 id="latest" class="display max-w-3xl text-4xl sm:text-6xl">Good to know before the next season</h2>
+    <div class="mt-14 divide-y divide-border border-y border-border">{latest.map((post) => <PostRow post={post} level="h3" />)}</div>
+    <a href="/blog/" class="mt-8 inline-block rounded-control font-medium underline decoration-current/40 underline-offset-[6px] hover:decoration-current">All articles</a>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+---
+// The idea of the logo as a film that runs with the scroll: a hundred things drift, two blades
+// come in, one point holds. Moved by scripts/brand.ts. Without scripts, or with reduced motion,
+// the finished logo stands above the four sentences.
+import { BLADE_A, BLADE_B, NAME_PATH } from '../../logo.ts';
+const LINES: Array<[string, string]> = [
+  ['A studio is a hundred things in motion', 'A call, a date, a promise, a balance, an album. Every one of them is slipping a little.'],
+  ['Two blades come in', 'A shutter does not stop the world. It decides what stays in the picture.'],
+  ['One point holds', 'The camera searches, finds it, and turns green. That is the moment a photographer trusts.'],
+  ['And it happens to be an S', 'Two blades, one point in focus. Shutter Desk.'],
+];
+const wave = (i: number, k: number) => Math.abs(Math.sin(i * k) * 1000) % 1; // the same "chance" on every build
+const things = Array.from({ length: 96 }, (_, i) => ({ x: Math.round((wave(i, 12.9) - 0.5) * 1500), y: Math.round((wave(i, 78.2) - 0.5) * 980), r: (2 + wave(i, 3.7) ** 3 * 15).toFixed(1), o: (0.25 + wave(i, 9.1) * 0.6).toFixed(2) }));
+---
+<section id="story" aria-label="The idea of the logo" data-theme="dark" data-under-bar class="story bg-ink text-foreground">
+  <div class="story-stage wash-ink">
+    <svg viewBox="-720 -450 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="The Shutter Desk logo" class="story-art">
+      <g class="things fill-paper">{things.map(({ x, y, r, o }) => <circle cx={x} cy={y} r={r} opacity={o} />)}</g>
+      <g class="story-logo" transform="translate(-157 0)">
+        <g class="story-a"><path d={BLADE_A} transform="translate(-48 -48)" class="fill-logo" /></g>
+        <g class="story-b"><path d={BLADE_B} transform="translate(-48 -48)" class="fill-logo" /></g>
+        <path d={NAME_PATH} transform="translate(-40 -40)" class="story-name fill-logo" />
+        <circle r="12" class="story-dot fill-logo-focus" />
+        <path d="M-24-14v-10h10M14-24h10v10M24 14v10H14M-14 24h-10V14" class="story-brackets stroke-lock" opacity="0" fill="none" stroke-width="2.4" />
+      </g>
+    </svg>
+    <ol class="story-lines">
+      {LINES.map(([title, text]) => <li><h2 class="display text-3xl sm:text-5xl">{title}</h2><p class="mx-auto mt-3 max-w-md text-base text-pretty text-muted-foreground sm:text-lg">{text}</p></li>)}
+    </ol>
+  </div>
+</section>

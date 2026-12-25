@@ -1,0 +1,6 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "shutter-desk-landing",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./dist", "not_found_handling": "404-page" }
+}

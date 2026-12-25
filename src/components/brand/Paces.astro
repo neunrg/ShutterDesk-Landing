@@ -1,0 +1,36 @@
+---
+// The three paces of every movement, shown by themselves (styles/motion.css).
+import { BLADE_A, BLADE_B } from '../../logo.ts';
+import Button from '../Button.astro';
+const PACES = [
+  { name: 'Search', text: 'It looks for its place. Soft edges, a little too far, back again.', time: '0.35 s' },
+  { name: 'Lock', text: 'It finds it and turns green. The one loud moment.', time: 'at once' },
+  { name: 'Hold', text: 'It stays. A thing that has arrived does not move again.', time: 'from then on' },
+];
+---
+<section aria-labelledby="paces" class="bg-card">
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+    <h2 id="paces" class="display max-w-3xl text-4xl sm:text-6xl">It moves the way a camera does</h2>
+    <p class="mt-6 max-w-lg text-lg text-pretty text-muted-foreground">Whatever moves here searches, locks and holds. Move over this button to feel it.</p>
+    <p class="mt-8"><Button href="/#focus">See what changes</Button></p>
+    <ol data-once class="paces mt-16 grid gap-x-10 gap-y-14 sm:mt-20 lg:grid-cols-3">
+      {PACES.map(({ name, text, time }, index) => (
+        <li>
+          <svg viewBox="0 0 300 180" aria-hidden="true" class={`pace pace-${index} block w-full rounded-card bg-paper`} fill="none">
+            <g transform="translate(150 90)">
+              {index === 0 && <g class="blurry"><circle r="21" class="fill-logo" /></g>}
+              {index === 1 && <Fragment><circle r="21" class="fill-logo" /><circle r="21" class="green fill-logo-focus" /></Fragment>}
+              {index === 2 ? (
+                <g transform="scale(1.25) translate(-48 -48)"><path d={BLADE_A} class="fill-logo" /><path d={BLADE_B} class="fill-logo" /><circle cx="48" cy="48" r="12" class="fill-logo-focus" /></g>
+              ) : (
+                <path class="frame-in stroke-muted-foreground" stroke-width="3" d="M-44-28v-16h16M28-44h16v16M44 28v16H28M-28 44h-16V28" />
+              )}
+            </g>
+          </svg>
+          <h3 class="mt-6 flex items-baseline justify-between text-2xl font-semibold tracking-[-0.03em]">{name}<span class="font-sans text-sm font-normal tracking-normal text-muted-foreground">{time}</span></h3>
+          <p class="mt-1.5 text-pretty text-muted-foreground">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

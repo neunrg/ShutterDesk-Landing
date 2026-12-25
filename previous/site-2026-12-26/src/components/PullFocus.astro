@@ -1,0 +1,54 @@
+---
+// The idea of the whole page: turn the ring and the week that slipped comes into focus.
+import { FOCUS } from '../words.ts';
+import Icon from './Icon.astro';
+const MESS = [['-3%', '14%', '-5deg'], ['8%', '-9%', '3.5deg'], ['4%', '16%', '-2.5deg'], ['-4%', '-8%', '3.5deg'], ['2%', '12%', '-4deg'], ['-2%', '-12%', '5deg']];
+const TONES = ['bg-palette-blue-soft text-palette-blue-soft-foreground', 'bg-palette-orange-soft text-palette-orange-soft-foreground', 'bg-palette-rose-soft text-palette-rose-soft-foreground', 'bg-palette-purple-soft text-palette-purple-soft-foreground', 'bg-palette-emerald-soft text-palette-emerald-soft-foreground', 'bg-palette-yellow-soft text-palette-yellow-soft-foreground'];
+const SCALE = ['0.5', '0.7', '1', '1.5', '2', '3', '5', '10', '\u221e'];
+---
+<div id="focus" class="relative mx-auto max-w-[76rem] scroll-mt-[4.75rem] px-3 sm:px-6">
+  <div class="stage-glow rounded-[1.75rem] border border-card-border bg-card p-1.5 sm:rounded-[2.25rem] sm:p-2">
+    <div data-theme="dark" class="pull wash-ink overflow-hidden rounded-[1.4rem] bg-ink text-foreground sm:rounded-[1.8rem]">
+      <div class="px-4 pt-7 sm:px-10 sm:pt-11">
+        <div class="rack text-center" data-rack="0">
+          <h2 class="near display text-[1.3rem] min-[24rem]:text-2xl sm:text-4xl">You have had these messages</h2>
+          <p class="far display font-display text-[1.3rem] min-[24rem]:text-2xl sm:text-4xl">The same week, in focus</p>
+        </div>
+        <ul class="mt-7 grid grid-cols-2 gap-2.5 sm:mt-10 sm:gap-4 lg:grid-cols-3 lg:gap-5">
+          {FOCUS.map(({ from, at, text, title, after }, index) => (
+            <li data-rack={index} class="card grid rounded-card border border-card-border bg-ink-raised p-3.5 sm:p-5" style={`--x:${MESS[index][0]};--y:${MESS[index][1]};--r:${MESS[index][2]}`}>
+              <div class="rack gap-4">
+                <div class="near">
+                  <p class="flex items-center gap-2 text-[13px] sm:text-sm">
+                    <span aria-hidden="true" class={`grid size-7 shrink-0 place-items-center rounded-badge text-xs font-semibold max-sm:hidden ${TONES[index]}`}>{from[0]}</span>
+                    <span class="flex-1 font-medium">{from}</span>
+                    <span class="text-xs text-muted-foreground max-sm:hidden">{at}</span>
+                  </p>
+                  <p class="mt-2 text-[15px] leading-[1.4] text-pretty sm:mt-3 sm:text-lg">{text}</p>
+                </div>
+                <div class="far">
+                  <span class="grid size-7 place-items-center rounded-badge bg-lock text-ink max-sm:size-5"><Icon name="check" class="size-4 max-sm:size-3" /></span>
+                  <h3 class="mt-2 text-base leading-tight font-semibold tracking-[-0.02em] sm:mt-3 sm:text-xl">{title}</h3>
+                  <p class="mt-1 text-[13px] leading-[1.4] text-pretty text-muted-foreground sm:text-[15px]">{after}</p>
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="mt-9 hidden items-center justify-center sm:justify-between px-5 pb-3 text-sm text-muted-foreground sm:mt-12 sm:px-10 scripted:flex">
+        <label for="ring">Turn the ring to pull focus</label>
+        <span aria-hidden="true" class="flex items-center gap-2 max-sm:hidden">Busy season <Icon name="arrow" /> In focus</span>
+      </div>
+      <div class="barrel relative hidden h-24 overflow-hidden sm:h-28 scripted:block">
+        <div aria-hidden="true" class="absolute inset-x-0 top-0 h-9 overflow-hidden bg-film/70">
+          <div class="barrel-scale absolute right-1/2 flex h-full flex-row-reverse items-center justify-between font-display text-sm font-medium text-paper">
+            {SCALE.map((mark, index) => <span class={`flex w-0 justify-center ${index === SCALE.length - 1 ? 'text-xl text-lock' : ''}`}>{mark}</span>)}
+          </div>
+        </div>
+        <span aria-hidden="true" class="absolute top-0 left-1/2 h-3 w-0.5 -translate-x-1/2 bg-golden-hour"></span>
+        <input id="ring" type="range" min="0" max="1000" value="0" step="1" class="pointer-events-none absolute inset-0 size-full opacity-0" />
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+---
+import { CITY, PHONE, PHONE_SHOWN, REGION, SITE } from '../config.ts';
+import { CONTACT } from '../words.ts';
+import { graph, id, ORG, trail, WEBSITE } from '../seo.ts';
+import Button from '../components/Button.astro';
+import Icon from '../components/Icon.astro';
+import Page from '../layouts/Page.astro';
+const data = graph(ORG, WEBSITE, trail(['Contact', '/contact/']), { '@type': 'ContactPage', '@id': `${SITE}/contact/#page`, url: `${SITE}/contact/`, name: CONTACT.title, description: CONTACT.description, about: id('org'), isPartOf: id('site'), inLanguage: 'en-IN' });
+---
+<Page title={CONTACT.title} description={CONTACT.description} data={data}>
+  <section class="wash relative">
+    <canvas aria-hidden="true" class="halftone pointer-events-none absolute inset-0 size-full opacity-75 [mask-image:linear-gradient(rgb(0_0_0_/_0.12)_4rem,#000_12rem,#000_70%,transparent)]"></canvas>
+    <div class="relative mx-auto max-w-4xl px-5 pt-32 pb-24 text-center sm:px-8 sm:pt-44 sm:pb-36">
+      <h1 class="display text-4xl sm:text-5xl">{CONTACT.headline}</h1>
+      <p class="mx-auto mt-5 max-w-md text-lg text-pretty text-muted-foreground">Questions, ideas, or something that does not work: call or send a message.</p>
+      <p class="mt-14 sm:mt-20"><a href={`tel:${PHONE}`} aria-label={`Call ${PHONE_SHOWN}`} class="display inline-block rounded-control font-display text-[2.6rem] tabular-nums min-[24rem]:text-5xl sm:text-8xl"><span class="lock">{PHONE_SHOWN}<i aria-hidden="true"></i></span></a></p>
+      <div class="mt-14 flex flex-wrap justify-center gap-3 sm:mt-20">
+        <Button href={`tel:${PHONE}`}><Icon name="phone" /> Call</Button>
+        <Button href={`https://wa.me/${PHONE.slice(1)}`} look="line"><Icon name="chat" /> WhatsApp</Button>
+      </div>
+      <address class="mt-12 text-lg text-muted-foreground not-italic"><span class="font-medium text-foreground">{CITY}</span>, {REGION}, India</address>
+    </div>
+  </section>
+</Page>

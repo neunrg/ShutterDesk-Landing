@@ -1,0 +1,14 @@
+---
+// The top of every inner page: the shutter again, standing wide open around the title.
+interface Props { title: string; intro?: string }
+const { title, intro } = Astro.props;
+---
+<section class="wash relative">
+  <canvas aria-hidden="true" class="halftone pointer-events-none absolute inset-0 size-full opacity-70 [mask-image:linear-gradient(rgb(0_0_0_/_0.12)_4rem,#000_12rem,#000_60%,transparent)]"></canvas>
+  <div class="relative mx-auto max-w-3xl px-5 pt-32 pb-16 text-center sm:px-8 sm:pt-44 sm:pb-24">
+    <slot name="before" />
+    <h1 class="display text-[2.4rem] sm:text-6xl">{title}</h1>
+    {intro && <p class="mx-auto mt-6 max-w-xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl">{intro}</p>}
+    <slot />
+  </div>
+</section>

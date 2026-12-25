@@ -1,0 +1,68 @@
+/* How Shutter Desk moves. One idea, taken from a camera: search, lock, hold.
+   Only the point moves, and the blades that close around it. It looks for its place, finds it
+   (green), and does not move again. Everything is finished without scripts or with reduced motion. */
+:root {
+  --search: cubic-bezier(0.3, 0, 0.2, 1);
+  --lock: cubic-bezier(0.2, 1.4, 0.4, 1);   /* a hair too far, then exactly there */
+  --hold: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover on a button: the camera frames it. */
+.aim::after {
+  content: ''; position: absolute; inset: -6px; pointer-events: none; opacity: 0;
+  --c: var(--color-logo-focus);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / 9px 2px, linear-gradient(var(--c) 0 0) 0 0 / 2px 9px,
+    linear-gradient(var(--c) 0 0) 100% 0 / 9px 2px, linear-gradient(var(--c) 0 0) 100% 0 / 2px 9px,
+    linear-gradient(var(--c) 0 0) 0 100% / 9px 2px, linear-gradient(var(--c) 0 0) 0 100% / 2px 9px,
+    linear-gradient(var(--c) 0 0) 100% 100% / 9px 2px, linear-gradient(var(--c) 0 0) 100% 100% / 2px 9px;
+  background-repeat: no-repeat;
+}
+@media (hover: hover) { .aim:hover::after { opacity: 1; } }
+
+/* The three paces on the brand page, standing still. */
+.pace-0 .blurry { filter: blur(6px); }
+.pace-0 .frame-in { transform: scale(1.2); }
+.pace-1 .frame-in { stroke: var(--color-logo-focus); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aim::after { scale: 1.1 1.3; transition: scale 0.35s var(--lock), opacity 0.15s; }
+  .aim:hover::after { scale: 1; }
+
+  /* The full stop of the headline wanders, is found, and holds. */
+  h1 .point { animation: found 1.3s 0.15s var(--search) backwards; }
+  @keyframes found {
+    0% { transform: translate(1.1em, -0.55em); background-color: var(--color-muted-foreground); }
+    40% { transform: translate(-0.12em, 0.1em); background-color: var(--color-muted-foreground); }
+    65% { transform: translate(0.05em, -0.04em); background-color: var(--color-muted-foreground); }
+    82%, 100% { transform: none; background-color: var(--color-logo-focus); }
+  }
+
+  /* Down the list of messages, each one is found as it is reached. */
+  @supports (animation-timeline: view()) {
+    .found { animation: lock linear both; animation-timeline: view(); animation-range: cover 18% cover 32%; }
+    @keyframes lock { 0%, 70% { background-color: var(--color-muted-foreground); } 100% { background-color: var(--color-logo-focus); } }
+  }
+
+  @media (scripting: enabled) {
+    /* Two blades come in, one point holds. */
+    .mark-large .blade { transition: transform 0.9s var(--hold), opacity 0.3s; }
+    .mark-large circle { transform-origin: 48px 48px; transition: scale 0.5s 0.75s var(--lock), fill 0.1s 0.95s; }
+    .mark-large:not(.seen) .blade { opacity: 0; transform: translate(-22px, -18px); }
+    .mark-large:not(.seen) .blade + .blade { transform: translate(22px, 18px); }
+    .mark-large:not(.seen) circle { scale: 0.4; fill: var(--color-muted-foreground); }
+
+    .plan .draw { stroke-dasharray: 1; transition: stroke-dashoffset 0.8s calc(var(--n) * 60ms) var(--search); }
+    .plan:not(.seen) .draw { stroke-dashoffset: 1; }
+  }
+
+  /* Shown three times, then still. */
+  .paces.seen .pace-0 .blurry { animation: soft 2.8s 3 var(--search); }
+  .paces.seen .pace-0 .frame-in { animation: seek 2.8s 3 var(--search); }
+  .paces.seen .pace-1 .frame-in { animation: snap 2.8s 3; }
+  .paces.seen .pace-1 .green { animation: snap-dot 2.8s 3; }
+  @keyframes soft { 0%, 100% { filter: blur(6px); transform: none; } 40% { filter: blur(1px); transform: translateX(5px); } 70% { filter: blur(8px); transform: translateX(-4px); } }
+  @keyframes seek { 0%, 100% { transform: scale(1.2); } 40% { transform: scale(0.88) translateX(4px); } 70% { transform: scale(1.12); } }
+  @keyframes snap { 0%, 22% { transform: scale(1.25); stroke: var(--color-muted-foreground); } 30%, 100% { transform: none; stroke: var(--color-logo-focus); } }
+  @keyframes snap-dot { 0%, 27% { opacity: 0; } 32%, 100% { opacity: 1; } }
+}

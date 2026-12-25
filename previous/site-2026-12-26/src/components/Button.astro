@@ -1,0 +1,11 @@
+---
+// Pills. `solid` is the one main action, `line` the quiet one beside it, `light` stands on dark.
+interface Props { href: string; look?: 'solid' | 'line' | 'light'; small?: boolean; class?: string }
+const { href, look = 'solid', small = false, class: extra = '' } = Astro.props;
+const LOOKS = {
+  solid: 'bg-primary text-primary-foreground hover:bg-primary-hover active:bg-primary-active',
+  line: 'border border-control-border bg-card text-foreground hover:bg-accent',
+  light: 'bg-inverse text-inverse-foreground hover:opacity-85',
+};
+---
+<a href={href} class={`aim relative inline-flex items-center justify-center gap-2 rounded-badge font-semibold whitespace-nowrap transition active:translate-y-px ${small ? 'h-9 px-4 text-sm' : 'h-12 px-6 text-base'} ${LOOKS[look]} ${extra}`}><slot /></a>

@@ -1,0 +1,40 @@
+---
+import { BLADE_A, BLADE_B } from '../../logo.ts';
+const FILES: Array<{ name: string; file: string; dark?: boolean; formats: string[] }> = [
+  { name: 'Logo, on light', file: 'logo-horizontal-light-bg', formats: ['svg', 'png'] },
+  { name: 'Logo, on dark', file: 'logo-horizontal-dark-bg', dark: true, formats: ['svg', 'png'] },
+  { name: 'Stacked, on light', file: 'logo-stacked-light-bg', formats: ['svg'] },
+  { name: 'Mark, on light', file: 'mark-light-bg', formats: ['svg', 'png'] },
+  { name: 'Mark, on dark', file: 'mark-dark-bg', dark: true, formats: ['svg'] },
+  { name: 'Mark, one colour', file: 'mark-black', formats: ['svg'] },
+];
+const NEVER = [
+  { text: 'Do not turn it', turn: 'rotate(18 48 48)' },
+  { text: 'Do not stretch it', turn: 'translate(-24 12) scale(1.5 .75)' },
+  { text: 'Do not change the point', dot: 'fill-golden-hour' },
+  { text: 'Do not lose the point', dot: 'fill-none' },
+];
+---
+<section id="files" aria-labelledby="files-title" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+  <div class="flex flex-wrap items-end justify-between gap-x-16 gap-y-5">
+    <h2 id="files-title" class="display text-4xl sm:text-5xl">Take the logo</h2>
+    <p class="max-w-sm text-lg text-pretty text-muted-foreground">Leave a space as wide as the point around it, and keep the mark at 16 pixels or more.</p>
+  </div>
+  <ul class="mt-12 grid gap-4 sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+    {FILES.map(({ name, file, dark, formats }) => (
+      <li class="overflow-hidden rounded-[1.25rem] border border-card-border bg-card">
+        <div data-theme={dark ? 'dark' : undefined} class={`grid h-44 place-items-center px-8 ${dark ? 'bg-ink' : 'bg-muted/60'}`}><img src={`/brand/${file}.svg`} alt={name} width="200" height="64" loading="lazy" class="max-h-20 w-auto max-w-[80%]" /></div>
+        <div class="flex items-center justify-between gap-3 px-5 py-4 text-[15px]"><span class="font-medium">{name}</span><span class="flex gap-3">{formats.map((format) => <a href={`/brand/${file}.${format}`} download aria-label={`Download ${name} as ${format.toUpperCase()}`} class="rounded-control font-medium text-primary-soft-foreground uppercase underline-offset-4 hover:underline">{format}</a>)}</span></div>
+      </li>
+    ))}
+  </ul>
+  <h3 class="mt-20 text-2xl font-semibold tracking-[-0.03em]">Four things it does not like</h3>
+  <ul class="mt-6 grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
+    {NEVER.map(({ text, turn, dot = 'fill-logo-focus' }) => (
+      <li>
+        <div class="grid aspect-3/2 place-items-center overflow-hidden rounded-[1.25rem] bg-muted/60"><svg viewBox="-14 -4 124 104" aria-hidden="true" class="h-3/5"><g transform={turn}><path d={BLADE_A} class="fill-logo" /><path d={BLADE_B} class="fill-logo" /><circle cx="48" cy="48" r="12" class={dot} /></g></svg></div>
+        <p class="mt-3 text-[15px] text-muted-foreground">{text}</p>
+      </li>
+    ))}
+  </ul>
+</section>

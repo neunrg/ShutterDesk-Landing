@@ -1,0 +1,12 @@
+---
+import { SIGN_UP } from '../config.ts';
+import Button from './Button.astro';
+---
+<section data-theme="dark" data-under-bar class="wash-ink relative overflow-hidden bg-ink text-foreground">
+  <canvas aria-hidden="true" class="halftone pointer-events-none absolute inset-0 size-full opacity-70 [mask-image:linear-gradient(#000_70%,transparent)]"></canvas>
+  <div class="relative mx-auto max-w-3xl px-5 py-32 text-center sm:py-44">
+    <h2 class="display text-4xl sm:text-6xl">Your next shoot is a good place to start</h2>
+    <p class="mx-auto mt-6 max-w-md text-lg text-pretty text-muted-foreground">Bring one real booking. See how it feels when nothing about it is only in your head.</p>
+    <div class="mt-9"><Button href={SIGN_UP} look="light">Start free trial</Button></div>
+  </div>
+</section>

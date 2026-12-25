@@ -1,0 +1,31 @@
+---
+// How the mark is built. Every number here is read off the delivered artwork: a square of
+// five units, 16 to the unit.
+import { BLADE_A, BLADE_B } from '../../logo.ts';
+const FACTS: Array<[string, string]> = [
+  ['Five by five', 'The whole mark sits on a square of five units. Everything else is a part of one.'],
+  ['One unit thick', 'Both blades are one unit wide, so the mark holds its weight at 16 pixels.'],
+  ['The same cut, 30 degrees', 'Each blade ends in a slant. That is where a square turns into a shutter.'],
+  ['Turn it, it is the same', 'The second blade is the first one turned half around. Upside down on a strap, it still reads.'],
+  ['The point, one and a half', 'Large enough to be seen first. It never touches a blade.'],
+];
+const lines = Array.from({ length: 6 }, (_, i) => 8 + i * 16);
+---
+<section aria-labelledby="plan" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+  <h2 id="plan" class="display max-w-3xl text-4xl sm:text-6xl">Nothing in it is there by eye</h2>
+  <div class="mt-12 grid items-center gap-x-16 gap-y-12 sm:mt-16 lg:grid-cols-[1.1fr_1fr]">
+    <svg viewBox="-6 -6 108 108" aria-hidden="true" data-once class="plan w-full rounded-card bg-card" fill="none">
+      <g class="stroke-control-border" stroke-width=".3">{lines.map((at, i) => <Fragment><path pathLength="1" class="draw" style={`--n:${i}`} d={`M${at} -2V98`} /><path pathLength="1" class="draw" style={`--n:${i}`} d={`M-2 ${at}H98`} /></Fragment>)}</g>
+      <g class="fill-logo"><path d={BLADE_A} /><path d={BLADE_B} /></g>
+      <g class="stroke-muted-foreground" stroke-width=".5">
+        <path pathLength="1" class="draw" style="--n:9" d="M92.600 0 69.600 40" /><path pathLength="1" class="draw" style="--n:9" d="M3.400 96 26.400 56" />
+        <path pathLength="1" class="draw" style="--n:10" d="M0 40.800 32 59.200" /><path pathLength="1" class="draw" style="--n:10" d="M96 55.200 64 36.800" />
+        <circle pathLength="1" class="draw" style="--n:12" cx="48" cy="48" r="12" /><circle pathLength="1" class="draw" style="--n:12" cx="48" cy="48" r="24" stroke-dasharray="1" />
+      </g>
+      <circle cx="48" cy="48" r="12" class="fill-logo-focus" />
+    </svg>
+    <ol class="divide-y divide-border border-y border-border">
+      {FACTS.map(([name, text]) => <li class="py-4"><h3 class="text-lg font-semibold tracking-[-0.02em]">{name}</h3><p class="mt-0.5 text-[15px] leading-6 text-pretty text-muted-foreground">{text}</p></li>)}
+    </ol>
+  </div>
+</section>

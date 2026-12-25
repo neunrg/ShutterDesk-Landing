@@ -1,0 +1,10 @@
+---
+import Button from '../components/Button.astro';
+import Opening from '../components/Opening.astro';
+import Page from '../layouts/Page.astro';
+---
+<Page title="Page not found | Shutter Desk" description="There is no page at this address." indexed={false}>
+  <Opening title="This frame is blank" intro="There is no page at this address. The link may be old, or a letter is missing.">
+    <div class="mt-8"><Button href="/">Go to the front page</Button></div>
+  </Opening>
+</Page>

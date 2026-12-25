@@ -1,0 +1,12 @@
+---
+import { KINDS } from '../words.ts';
+---
+<section id="kinds" aria-labelledby="kinds-title" class="bg-card">
+  <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+    <h2 id="kinds-title" class="display max-w-3xl text-4xl sm:text-6xl">For every kind of photography business</h2>
+    <p class="mt-6 max-w-lg text-lg text-pretty text-muted-foreground">One person or a team of twenty. Only the kind of shoot changes, the work around it is the same.</p>
+    <ul class="mt-14 grid gap-x-10 gap-y-8 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-14">
+      {KINDS.map(({ name, text }) => <li><h3 class="text-xl font-semibold tracking-[-0.03em]">{name}</h3><p class="mt-1.5 max-w-60 text-pretty text-muted-foreground">{text}</p></li>)}
+    </ul>
+  </div>
+</section>

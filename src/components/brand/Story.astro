@@ -1,0 +1,28 @@
+---
+// The idea of the logo in four frames, left to right.
+import { BLADE_A, BLADE_B } from '../../logo.ts';
+const LINES: Array<[string, string]> = [
+  ['A studio is a hundred things in motion', 'A call, a date, a promise, a balance, an album. Every one of them is slipping a little.'],
+  ['Two blades come in', 'A shutter does not stop the world. It decides what stays in the picture.'],
+  ['One point holds', 'The camera searches, finds it, and turns green. That is the moment a photographer trusts.'],
+  ['And it happens to be an S', 'Two blades, one point in focus. Shutter Desk.'],
+];
+const wave = (i: number, k: number) => Math.abs(Math.sin(i * k) * 1000) % 1; // the same "chance" on every build
+const things = Array.from({ length: 40 }, (_, i) => ({ x: (wave(i, 12.9) * 132 - 18).toFixed(1), y: (wave(i, 78.2) * 100 - 2).toFixed(1), r: (0.8 + wave(i, 3.7) ** 2 * 3).toFixed(1) }));
+---
+<section id="story" aria-label="The idea of the logo" data-theme="dark" class="bg-ink text-foreground">
+  <ol class="mx-auto grid max-w-6xl gap-x-10 gap-y-16 px-5 py-20 sm:grid-cols-2 sm:px-8 sm:py-28 lg:grid-cols-4">
+    {LINES.map(([title, text], index) => (
+      <li>
+        <svg viewBox="-20 -4 136 104" aria-hidden="true" class="w-full max-w-64 overflow-visible fill-logo">
+          {index === 0 && things.map(({ x, y, r }) => <circle cx={x} cy={y} r={r} />)}
+          {index === 1 && <Fragment><path d={BLADE_A} transform="translate(-15 -7)" /><path d={BLADE_B} transform="translate(15 7)" /><circle cx="54" cy="44" r="4" class="fill-muted-foreground" /></Fragment>}
+          {index === 2 && <Fragment><circle cx="48" cy="48" r="12" class="fill-logo-focus" /><path d="M22 34V22h12M62 22h12v12M74 62v12H62M34 74H22V62" fill="none" class="stroke-logo-focus" stroke-width="2.5" /></Fragment>}
+          {index === 3 && <Fragment><path d={BLADE_A} /><path d={BLADE_B} /><circle cx="48" cy="48" r="12" class="fill-logo-focus" /></Fragment>}
+        </svg>
+        <h2 class="mt-10 text-2xl leading-tight font-semibold tracking-[-0.03em] text-balance">{title}</h2>
+        <p class="mt-2.5 max-w-xs text-pretty text-muted-foreground">{text}</p>
+      </li>
+    ))}
+  </ol>
+</section>

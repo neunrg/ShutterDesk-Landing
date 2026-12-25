@@ -1,0 +1,17 @@
+---
+// One article, as a frame of film with its title under it. `wide` is the newest one.
+import type { CollectionEntry } from 'astro:content';
+interface Props { post: CollectionEntry<'blog'>; wide?: boolean; level?: 'h2' | 'h3' }
+const { post, wide = false, level: Title = 'h2' } = Astro.props;
+const { title, description, topic, date, cover } = post.data;
+---
+<article class={`group relative ${wide ? 'grid items-center gap-x-10 gap-y-5 lg:grid-cols-[1.25fr_1fr]' : ''}`}>
+  <div class="overflow-hidden rounded-[1.25rem] bg-ink">
+    <img src={`/frames/${cover}.webp`} alt="" width="800" height="600" loading={wide ? 'eager' : 'lazy'} decoding="async" class={`w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${wide ? 'aspect-3/2' : 'aspect-4/3'}`} />
+  </div>
+  <div class={wide ? '' : 'mt-5'}>
+    <p class="text-sm text-muted-foreground"><span class="font-medium text-primary-soft-foreground">{topic}</span> · <time datetime={date.toISOString().slice(0, 10)}>{date.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time></p>
+    <Title class={`mt-2 font-semibold tracking-[-0.03em] text-balance ${wide ? 'text-3xl sm:text-4xl' : 'text-xl'}`}><a href={`/blog/${post.id}/`} class="rounded-control after:absolute after:inset-0">{title}</a></Title>
+    <p class={`mt-2 text-pretty text-muted-foreground ${wide ? 'text-lg' : 'text-[15px] leading-6'}`}>{description}</p>
+  </div>
+</article>

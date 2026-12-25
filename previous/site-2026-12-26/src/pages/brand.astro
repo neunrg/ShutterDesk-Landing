@@ -1,0 +1,36 @@
+---
+import { SITE } from '../config.ts';
+import { BRAND } from '../words.ts';
+import { graph, id, ORG, trail, WEBSITE } from '../seo.ts';
+import Closing from '../components/Closing.astro';
+import Opening from '../components/Opening.astro';
+import Colours from '../components/brand/Colours.astro';
+import Files from '../components/brand/Files.astro';
+import Paces from '../components/brand/Paces.astro';
+import Plan from '../components/brand/Plan.astro';
+import Story from '../components/brand/Story.astro';
+import Things from '../components/brand/Things.astro';
+import Page from '../layouts/Page.astro';
+const data = graph(ORG, WEBSITE, trail(['Brand', '/brand/']), { '@type': 'WebPage', '@id': `${SITE}/brand/#page`, url: `${SITE}/brand/`, name: BRAND.title, description: BRAND.description, about: id('org'), isPartOf: id('site'), inLanguage: 'en-IN' });
+---
+<Page title={BRAND.title} description={BRAND.description} data={data}>
+  <Opening title={BRAND.headline} intro={BRAND.intro} />
+  <Story />
+  <Plan />
+  <Paces />
+  <Colours />
+  <section aria-labelledby="type" class="border-t border-border">
+    <div class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+      <h2 id="type" class="display text-4xl sm:text-5xl">A voice that does not shout</h2>
+      <p aria-hidden="true" class="mt-12 font-display text-[19vw] leading-[0.9] font-semibold tracking-[-0.06em] sm:mt-16 lg:text-[12.5rem]">Shutter<span class="text-logo-focus">.</span></p>
+      <div class="mt-12 grid gap-x-16 gap-y-8 border-t border-border pt-8 sm:grid-cols-2">
+        <div><h3 class="text-xl font-semibold tracking-[-0.02em]">Host Grotesk for what matters</h3><p class="mt-1.5 max-w-sm text-pretty text-muted-foreground">The lettering of the logo. Headlines only, set tight, never in capitals.</p></div>
+        <div><h3 class="font-sans text-xl font-semibold tracking-[-0.02em]">Inter for everything else</h3><p class="mt-1.5 max-w-sm text-pretty text-muted-foreground">Quiet and easy to read, here and inside Shutter Desk. Short sentences, plain words, no exclamation marks.</p></div>
+      </div>
+    </div>
+  </section>
+  <Things />
+  <Files />
+  <Closing />
+  <script>import '../scripts/brand.ts';</script>
+</Page>

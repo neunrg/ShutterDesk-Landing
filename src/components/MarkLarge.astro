@@ -1,0 +1,6 @@
+---
+// The mark on its own, large. The first time it is seen two blades come in and one point holds.
+import { BLADE_A, BLADE_B } from '../logo.ts';
+interface Props { class?: string }
+---
+<svg data-once viewBox="8 8 80 80" aria-hidden="true" class={`mark-large overflow-visible fill-logo ${Astro.props.class ?? ''}`}><path class="blade" d={BLADE_A} /><path class="blade" d={BLADE_B} /><circle cx="48" cy="48" r="12" class="fill-logo-focus" /></svg>

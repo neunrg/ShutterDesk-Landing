@@ -1,0 +1,28 @@
+{
+  "name": "shutter-desk-landing",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check.mjs",
+    "preview": "astro preview",
+    "typecheck": "astro check",
+    "share": "node scripts/share.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/host-grotesk": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.0",
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@tailwindcss/vite": "^4.3.5",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3"
+  }
+}

@@ -1,0 +1,37 @@
+---
+// The three paces of every movement, shown by themselves. The loops stop on a pointer or with reduced motion.
+import { BLADE_A, BLADE_B } from '../../logo.ts';
+const PACES = [
+  { name: 'Search', text: 'It looks for its place. Soft edges, a little too far, back again.', time: '0.35 s' },
+  { name: 'Lock', text: 'It finds it and turns green. The one loud moment.', time: 'at once' },
+  { name: 'Hold', text: 'It stays. A thing that has arrived does not move again.', time: 'from then on' },
+];
+---
+<section aria-labelledby="paces" data-theme="dark" data-under-bar class="wash-ink bg-ink py-24 text-foreground sm:py-32">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <h2 id="paces" class="display text-center text-4xl sm:text-5xl">It moves the way a camera does</h2>
+    <p class="mx-auto mt-5 max-w-lg text-center text-lg text-pretty text-muted-foreground">Buttons, headings, pages: everything here searches, locks and holds. Move over this button to feel it.</p>
+    <p class="mt-8 text-center"><a href="/#focus" class="aim relative inline-flex h-12 items-center rounded-badge bg-inverse px-6 font-semibold text-inverse-foreground">Pull focus yourself</a></p>
+    <ol class="paces mt-14 grid gap-4 sm:mt-20 lg:grid-cols-3">
+      {PACES.map(({ name, text, time }, index) => (
+        <li class="overflow-hidden rounded-[1.25rem] border border-card-border bg-ink-raised">
+          <svg viewBox="0 0 300 200" aria-hidden="true" class={`pace pace-${index} block w-full`} fill="none">
+            <g transform="translate(150 100)">
+              {index < 2 && <g class="blurry"><circle r="21" class="fill-paper/80" /></g>}
+              {index === 1 && <circle r="21" class="green fill-logo-focus" />}
+              {index === 2 ? (
+                <g transform="scale(1.250) translate(-48 -48)"><path d={BLADE_A} class="fill-logo" /><path d={BLADE_B} class="fill-logo" /><circle cx="48" cy="48" r="12" class="fill-logo-focus" /></g>
+              ) : (
+                <path class="frame-in stroke-paper/80" stroke-width="3" d="M-44-28v-16h16M28-44h16v16M44 28v16H28M-28 44h-16V28" />
+              )}
+            </g>
+          </svg>
+          <div class="border-t border-card-border p-6">
+            <h3 class="flex items-baseline justify-between text-xl font-semibold tracking-[-0.02em]">{name}<span class="font-sans text-sm font-normal tracking-normal text-muted-foreground">{time}</span></h3>
+            <p class="mt-1.5 text-[15px] leading-6 text-pretty text-muted-foreground">{text}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

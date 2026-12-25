@@ -1,0 +1,24 @@
+---
+// The five colours in the amounts they are used. Values are those of styles/theme.css.
+const COLOURS = [
+  { name: 'Paper', hex: '#F3F3F3', job: 'Most of every page. Room to breathe.', grow: 'lg:grow-[9]', look: 'bg-[var(--nui-neutral-100)] text-[var(--nui-neutral-950)]' },
+  { name: 'Ink', hex: '#171717', job: 'The logo, and every word.', grow: 'lg:grow-[6]', look: 'bg-[var(--nui-neutral-950)] text-[var(--nui-neutral-100)]' },
+  { name: 'Blue hour', hex: '#286EE6', job: 'The one thing to press.', grow: 'lg:grow-[4]', look: 'bg-primary text-primary-foreground' },
+  { name: 'Golden hour', hex: '#F2952D', job: 'Light from the other side.', grow: 'lg:grow-[3]', look: 'bg-golden-hour text-[var(--nui-neutral-950)]' },
+  { name: 'Focus', hex: '#12B76A', job: 'Found. Nothing else is ever green.', grow: 'lg:grow-[2.4]', look: 'bg-logo-focus text-[var(--nui-neutral-950)]' },
+];
+---
+<section aria-labelledby="colours" class="mx-auto max-w-6xl px-5 py-24 sm:px-8 sm:py-32">
+  <div>
+    <h2 id="colours" class="display max-w-3xl text-4xl sm:text-6xl">Two kinds of light, one signal</h2>
+    <p class="mt-6 max-w-lg text-lg text-pretty text-muted-foreground">Blue hour and golden hour are the light photographers wait for. Green is kept back for a single meaning: in focus.</p>
+  </div>
+  <div class="mt-12 flex flex-col overflow-hidden rounded-card border border-card-border sm:mt-16 lg:h-[26rem] lg:flex-row">
+    {COLOURS.map(({ name, hex, job, grow, look }) => (
+      <button type="button" data-copy={hex} aria-label={`Copy ${name}, ${hex}`} class={`flex min-w-0 basis-0 cursor-copy flex-col justify-between gap-6 p-5 text-left max-lg:min-h-28 max-lg:flex-row max-lg:items-end sm:p-6 ${grow} ${look}`}>
+        <span class="font-display text-xl leading-tight font-semibold tracking-[-0.02em]">{name}</span>
+        <span class="text-sm max-lg:text-right"><span class="block max-lg:hidden xl:max-w-[11rem]">{job}</span><span data-said aria-live="polite" class="mt-2 block font-medium tabular-nums">{hex}</span></span>
+      </button>
+    ))}
+  </div>
+</section>

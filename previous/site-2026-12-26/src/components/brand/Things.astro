@@ -1,0 +1,45 @@
+---
+// The logo on things a photographer touches. Drawn, not photographed: none of them is on sale.
+import { CITY, PHONE_SHOWN, REGION } from '../../config.ts';
+import { BLADE_A, BLADE_B, NAME_PATH } from '../../logo.ts';
+const ridges = Array.from({ length: 90 }, (_, i) => i * 4);
+---
+<section aria-labelledby="things" class="bg-muted/60 py-24 sm:py-32">
+  <div class="mx-auto max-w-6xl px-5 sm:px-8">
+    <h2 id="things" class="display max-w-2xl text-4xl sm:text-5xl">At home on the things you carry</h2>
+    <p class="mt-5 max-w-md text-lg text-pretty text-muted-foreground">Sketches of where the mark could live. Not for sale, just good company.</p>
+    <ul class="mt-12 grid gap-4 sm:mt-16 lg:grid-cols-6">
+      <li data-theme="dark" class="wash-ink rounded-[1.25rem] bg-ink p-6 text-foreground lg:col-span-3">
+        <svg viewBox="-130 -110 260 220" role="img" aria-label="A lens cap with the mark" class="cap mx-auto block w-full max-w-md">
+          <circle r="100" class="fill-film" /><g class="stroke-paper/25" stroke-width="2">{ridges.map((angle) => <path d="M0-99V-92" transform={`rotate(${angle})`} />)}</g>
+          <circle r="90" class="fill-ink-raised stroke-paper/15" stroke-width="1.500" /><circle r="78" class="fill-film/60 stroke-paper/10" />
+          <g class="cap-mark"><g transform="scale(.92) translate(-48 -48)"><path d={BLADE_A} class="fill-logo" /><path d={BLADE_B} class="fill-logo" /><circle cx="48" cy="48" r="12" class="fill-logo-focus" /></g></g>
+        </svg>
+        <p class="mt-4 text-sm text-muted-foreground">Lens cap</p>
+      </li>
+      <li class="flex flex-col overflow-hidden rounded-[1.25rem] bg-golden-hour p-6 lg:col-span-3">
+        <div class="cards relative m-auto mt-10 mb-12 aspect-[1.75] w-[88%] max-w-sm lg:my-auto">
+          <div data-theme="dark" class="card-back absolute inset-0 grid place-items-center rounded-card bg-ink shadow-dialog"><svg viewBox="8 8 80 80" aria-hidden="true" class="w-1/4"><path d={BLADE_A} class="fill-logo" /><path d={BLADE_B} class="fill-logo" /><circle cx="48" cy="48" r="12" class="fill-logo-focus" /></svg></div>
+          <div class="card-front absolute inset-0 flex flex-col justify-between rounded-card bg-card p-[7%] shadow-dialog">
+            <svg viewBox="0 0 394 80" role="img" aria-label="Shutter Desk" class="w-[46%] fill-logo"><g transform="translate(-8 -8)"><path d={BLADE_A} /><path d={BLADE_B} /></g><path d={NAME_PATH} /><circle cx="40" cy="40" r="12" class="fill-logo-focus" /></svg>
+            <p class="flex items-end justify-between text-xs leading-5 sm:text-sm"><span class="font-medium tabular-nums">{PHONE_SHOWN}</span><span class="text-right text-muted-foreground">{CITY}, {REGION}</span></p>
+          </div>
+        </div>
+        <p class="mt-4 text-sm text-[var(--nui-neutral-950)]">Visiting card</p>
+      </li>
+      <li class="overflow-hidden rounded-[1.25rem] bg-primary p-6 text-primary-foreground lg:col-span-4">
+        <svg viewBox="0 0 640 230" role="img" aria-label="A camera strap with the logo along it" class="-mx-6 block w-[calc(100%+3rem)] max-w-none">
+          <path d="M-60 214C120 20 300 250 720 14" fill="none" class="stroke-film" stroke-width="74" />
+          <path d="M-60 214C120 20 300 250 720 14" fill="none" class="stroke-paper/35" stroke-width="62" stroke-dasharray="7 6" />
+          <path d="M-60 214C120 20 300 250 720 14" fill="none" class="stroke-film" stroke-width="59" />
+          <g data-theme="dark" transform="translate(196 113) rotate(2.500) scale(.4)"><g transform="translate(-8 -8)"><path d={BLADE_A} class="fill-logo" /><path d={BLADE_B} class="fill-logo" /></g><path d={NAME_PATH} class="fill-logo" /><circle cx="40" cy="40" r="12" class="fill-logo-focus" /></g>
+        </svg>
+        <p class="mt-4 text-sm">Camera strap</p>
+      </li>
+      <li class="flex flex-col justify-between rounded-[1.25rem] border border-card-border bg-card p-6 lg:col-span-2">
+        <img src="/brand/app-icon.svg" alt="The app icon" width="160" height="160" loading="lazy" class="app-icon m-auto w-36" />
+        <p class="mt-4 text-sm text-muted-foreground">On your phone</p>
+      </li>
+    </ul>
+  </div>
+</section>

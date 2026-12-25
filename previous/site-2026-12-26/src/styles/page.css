@@ -1,0 +1,93 @@
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource-variable/host-grotesk/wght.css';
+@import './theme.css';
+@import './motion.css';
+@custom-variant scripted (@media (scripting: enabled));
+@source not '../../previous';
+@source not '../../README.md';
+
+/* What Tailwind classes cannot say. Colours come from theme.css. */
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  html { color-scheme: light; }
+  body { font-size: 1rem; background-color: var(--color-canvas); overflow-x: clip; }
+  h1, h2, h3 { font-family: var(--font-display); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@layer components {
+  .display { font-weight: 600; letter-spacing: -0.04em; --tw-leading: 1.04; line-height: 1.04; text-wrap: balance; }
+  .wash { background-image: radial-gradient(60rem 34rem at 4% -4%, color-mix(in srgb, var(--land-blue) 20%, transparent), transparent 70%), radial-gradient(56rem 34rem at 98% 2%, color-mix(in srgb, var(--land-gold) 22%, transparent), transparent 70%); }
+  .wash-ink { background-image: radial-gradient(46rem 26rem at 0% 0%, color-mix(in srgb, var(--land-blue) 24%, transparent), transparent 70%), radial-gradient(46rem 26rem at 100% 0%, color-mix(in srgb, var(--land-gold) 15%, transparent), transparent 70%); }
+  .stage-glow { box-shadow: -3rem 2rem 7rem -3rem color-mix(in srgb, var(--land-blue) 50%, transparent), 3rem 2rem 7rem -3rem color-mix(in srgb, var(--land-gold) 50%, transparent); }
+
+  /* The two ends of the halftone, read by scripts/halftone.ts. */
+  .halftone { color: var(--land-blue); outline-color: var(--land-gold); }
+
+  /* The word the camera has locked on. */
+  .lock { position: relative; display: inline-block; white-space: nowrap; }
+  .lock i { position: absolute; inset: -0.02em -0.14em -0.1em; color: var(--land-lock); }
+  .lock i::before, .lock i::after { content: ''; position: absolute; inset: 0; border: max(2px, 0.045em) solid currentColor; }
+  .lock i::before { clip-path: polygon(0 0, 0.3em 0, 0.3em 0.3em, 0 0.3em, 0 0, 100% 0, 100% 0.3em, calc(100% - 0.3em) 0.3em, calc(100% - 0.3em) 0, 100% 0); }
+  .lock i::after { clip-path: polygon(0 100%, 0.3em 100%, 0.3em calc(100% - 0.3em), 0 calc(100% - 0.3em), 0 100%, 100% 100%, 100% calc(100% - 0.3em), calc(100% - 0.3em) calc(100% - 0.3em), calc(100% - 0.3em) 100%, 100% 100%); }
+}
+
+/* Pull focus. --f is the whole ring (0 to 1), --k one card. Without scripts both
+   sides of a card are simply printed one under the other. */
+@media (scripting: enabled) {
+  .pull .rack { display: grid; }
+  .pull .rack > * { grid-area: 1 / 1; }
+  .pull .near { opacity: calc(1 - var(--k) * 1.7); filter: blur(calc(var(--k) * 12px)); transform: scale(calc(1 + var(--k) * 0.1)); }
+  .pull .far { opacity: calc(var(--k) * 1.8 - 0.8); filter: blur(calc((1 - var(--k)) * 12px)); transform: scale(calc(0.94 + var(--k) * 0.06)); }
+  .pull .card { transform: translate(calc(var(--x) * (1 - var(--k))), calc(var(--y) * (1 - var(--k)))) rotate(calc(var(--r) * (1 - var(--k)))); }
+}
+.barrel {
+  background-image:
+    linear-gradient(90deg, var(--land-film) 0%, transparent 22%, transparent 78%, var(--land-film) 100%),
+    linear-gradient(180deg, color-mix(in srgb, white 16%, transparent), transparent 30%, transparent 62%, color-mix(in srgb, black 70%, transparent)),
+    repeating-linear-gradient(90deg, var(--land-film) 0 3px, color-mix(in srgb, white 15%, var(--land-ink-raised)) 3px 5px, var(--land-ink-raised) 5px 11px);
+  background-position: 0 0, 0 0, calc(var(--f) * var(--travel)) 0;
+  --travel: 17rem;
+  cursor: grab;
+  touch-action: pan-y;
+}
+@media (min-width: 40rem) { .barrel { --travel: 36rem; } }
+.barrel:active { cursor: grabbing; }
+.barrel-scale { width: var(--travel); transform: translateX(calc(var(--f) * var(--travel))); }
+.barrel:has(input:focus-visible) { outline: 2px solid var(--color-ring); outline-offset: 3px; }
+
+/* Film. */
+.perforated::before, .perforated::after { content: ''; display: block; height: 9px; margin-block: 7px; background: linear-gradient(90deg, transparent 27%, color-mix(in srgb, var(--land-paper) 88%, transparent) 27% 73%, transparent 73%) 0 0 / 26px 100% round; }
+
+/* The grease pencil that picks a frame. */
+.pick path { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.pick.on path { stroke-dashoffset: 0; opacity: 1; }
+
+/* Drawn scenes: three sides of a solid, lit from the left. */
+.top { fill: color-mix(in srgb, white 13%, var(--land-ink-raised)); }
+.left { fill: color-mix(in srgb, white 6%, var(--land-ink-raised)); }
+.right { fill: color-mix(in srgb, black 25%, var(--land-ink-raised)); }
+.solid :is(path) { stroke: color-mix(in srgb, white 30%, var(--land-ink-raised)); stroke-width: 1; stroke-linejoin: round; }
+
+/* An article. */
+.prose { font-size: 1.125rem; line-height: 1.75; color: var(--color-foreground); }
+.prose > * + * { margin-top: 1.25em; }
+.prose h2 { margin-top: 2.2em; font-size: 1.75rem; line-height: 1.2; font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+.prose h2 + * { margin-top: 0.8em; }
+.prose a { color: var(--color-primary-soft-foreground); text-decoration: underline; text-underline-offset: 4px; }
+.prose strong { font-weight: 600; }
+.prose :is(ul, ol) { padding-left: 1.4em; }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { padding-left: 0.25em; }
+.prose li + li { margin-top: 0.6em; }
+.prose li::marker { color: var(--color-muted-foreground); }
+.prose blockquote { border-left: 3px solid var(--land-gold); padding-left: 1.25rem; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.5; letter-spacing: -0.01em; }
+.prose table { display: block; overflow-x: auto; border-block: 1px solid var(--color-border); font-size: 1rem; }
+.prose :is(th, td) { padding: 0.75rem 1.5rem 0.75rem 0; text-align: left; vertical-align: top; min-width: 7.5rem; }
+.prose th { font-weight: 600; }
+.prose tbody tr { border-top: 1px solid var(--color-border); }
+@media (max-width: 40rem) {
+  .prose :is(th, td) { min-width: 0; padding-right: 1rem; font-size: 0.9375rem; line-height: 1.5; }
+  .prose :is(th, td):last-child { padding-right: 0; }
+}

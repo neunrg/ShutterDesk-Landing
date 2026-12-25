@@ -1,0 +1,16 @@
+---
+// The horizontal logo. The artwork is on the page once, in the header; the footer points to it.
+// Never narrower than 90 px. In the header it is alive: see "The logo" in styles/motion.css.
+import { BLADE_A, BLADE_B, NAME_PATH } from '../logo.ts';
+interface Props { again?: boolean }
+const { again = false } = Astro.props;
+---
+<svg viewBox="0 0 394 80" role="img" aria-label="Shutter Desk" class="h-[1.625rem] w-auto overflow-visible fill-logo sm:h-7">
+  {again ? <use href="#logo" /> : (
+    <g id="logo">
+      <g transform="translate(-8 -8)"><path class="blade-a" d={BLADE_A} /><path class="blade-b" d={BLADE_B} /></g>
+      <path d={NAME_PATH} />
+    </g>
+  )}
+  <circle cx="40" cy="40" r="12" class={`fill-logo-focus ${again ? '' : 'eye'}`} />
+</svg>

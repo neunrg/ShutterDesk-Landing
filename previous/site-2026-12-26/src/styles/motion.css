@@ -1,0 +1,136 @@
+/* How Shutter Desk moves. One idea, taken from a camera: search, lock, hold.
+   Things look for their place (blur, a small overshoot), find it (green), and then stay still.
+   Nothing loops for decoration, nothing moves twice, and all of it is off with reduced motion. */
+:root {
+  --search: cubic-bezier(0.3, 0, 0.2, 1);
+  --lock: cubic-bezier(0.2, 1.4, 0.4, 1);   /* a hair too far, then exactly there */
+  --hold: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* The loupe and the pencil exist without motion too: they are tools, not effects. */
+.loupe { position: absolute; top: 0; left: 0; z-index: 5; width: 11rem; aspect-ratio: 1; border-radius: 50%; pointer-events: none; opacity: 0; scale: 0.6; background-color: var(--land-ink-raised); background-repeat: no-repeat; box-shadow: 0 0 0 3px var(--land-film), 0 0 0 5px color-mix(in srgb, var(--land-paper) 55%, transparent), 0 0 0 10px var(--land-film), 0 1.5rem 3rem 0 black, inset 0 0 2rem 0 black; }
+.loupe.on { opacity: 1; scale: 1; }
+@media (pointer: fine) { [data-loupe] { cursor: crosshair; } }
+
+/* Hover on a button: the camera frames it. */
+.aim::after {
+  content: ''; position: absolute; inset: -7px; pointer-events: none; opacity: 0;
+  --c: var(--land-lock);
+  background:
+    linear-gradient(var(--c) 0 0) 0 0 / 11px 2px, linear-gradient(var(--c) 0 0) 0 0 / 2px 11px,
+    linear-gradient(var(--c) 0 0) 100% 0 / 11px 2px, linear-gradient(var(--c) 0 0) 100% 0 / 2px 11px,
+    linear-gradient(var(--c) 0 0) 0 100% / 11px 2px, linear-gradient(var(--c) 0 0) 0 100% / 2px 11px,
+    linear-gradient(var(--c) 0 0) 100% 100% / 11px 2px, linear-gradient(var(--c) 0 0) 100% 100% / 2px 11px;
+  background-repeat: no-repeat;
+}
+@media (hover: hover) { .aim:hover::after { opacity: 1; } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .aim::after { scale: 1.12 1.4; transition: scale 0.35s var(--lock), opacity 0.15s; }
+  .aim:hover::after { scale: 1; }
+  .loupe { transition: opacity 0.2s, scale 0.35s var(--lock); }
+  .pick path { transition: stroke-dashoffset 0.6s ease-out; }
+
+  /* From page to page: the next one opens like a shutter, along the slant of the blades. */
+  @view-transition { navigation: auto; }
+  #bar { view-transition-name: bar; }
+  ::view-transition-image-pair(root) { isolation: auto; }
+  ::view-transition-old(root) { mix-blend-mode: normal; animation: wait 0.6s both; }
+  ::view-transition-new(root) { mix-blend-mode: normal; animation: shutter 0.6s var(--hold) both; }
+  @keyframes wait { to { filter: brightness(0.7); } }
+  @keyframes shutter {
+    from { clip-path: polygon(0 58%, 100% 42%, 100% 42%, 0 58%); }
+    to { clip-path: polygon(0 -10%, 100% -26%, 100% 110%, 0 126%); }
+  }
+
+  /* The headline searches once, like a lens, and its last word is locked. */
+  .hunting { animation: hunting 1.15s var(--search) both; }
+  @keyframes hunting { 0% { filter: blur(16px); } 45% { filter: blur(0); } 65% { filter: blur(5px); } 100% { filter: blur(0); } }
+  .lock i { animation: hunt 1.5s 0.35s var(--hold) backwards; }
+  @keyframes hunt {
+    0% { transform: scale(1.5, 1.7); opacity: 0; color: var(--color-muted-foreground); }
+    35% { transform: scale(0.94, 0.88); opacity: 1; color: var(--color-muted-foreground); }
+    60% { transform: scale(1.06, 1.1); color: var(--color-muted-foreground); }
+    80%, 100% { transform: none; color: var(--land-lock); }
+  }
+
+  /* Further down, a heading comes into focus as it is reached; a frame develops like a print. */
+  @supports (animation-timeline: view()) {
+    main h2.display:not(.pull *) { animation: rack linear both; animation-timeline: view(); animation-range: entry 0% cover 26%; }
+    @keyframes rack { from { filter: blur(12px); opacity: 0.2; } to { filter: blur(0); opacity: 1; } }
+    .contact img, .develops { animation: develop linear both; animation-timeline: view(); animation-range: entry 20% cover 38%; }
+    @keyframes develop { from { filter: brightness(0.12) contrast(1.6); } to { filter: none; } }
+  }
+
+  /* The logo in the bar: its point follows the pointer, and a hover presses the shutter once. */
+  .eye { transition: translate 0.35s var(--hold); }
+  #bar .blade-a, #bar .blade-b { transform-origin: 48px 48px; }
+  #bar a:hover .blade-a { animation: press-a 0.5s var(--search); }
+  #bar a:hover .blade-b { animation: press-b 0.5s var(--search); }
+  @keyframes press-a { 40% { transform: translate(7px, 9px); } }
+  @keyframes press-b { 40% { transform: translate(-7px, -9px); } }
+
+  /* Things are put down on the desk, one after the other. */
+  @media (scripting: enabled) {
+    .desk .put { transition: transform 0.7s calc(var(--n) * 170ms) var(--lock), opacity 0.25s calc(var(--n) * 170ms); }
+    .desk:not(.seen) .put { transform: translateY(-64px); opacity: 0; }
+    .strap { stroke-dasharray: 1; transition: stroke-dashoffset 0.9s 0.95s var(--search); }
+    .desk:not(.seen) .strap { stroke-dashoffset: 1; }
+    /* The roll is pulled out of its canister, then each frame is exposed. */
+    .film { transition: transform 1.5s var(--hold); }
+    .roll:not(.seen) .film { transform: translateX(-97%); }
+    .shot { transition: opacity 0.4s calc(500ms + var(--n) * 90ms); }
+    .roll:not(.seen) .shot { opacity: 0; }
+  }
+  .steam { animation: steam 4s ease-in-out infinite; }
+  .steam:nth-of-type(2) { animation-delay: -2s; }
+  @keyframes steam { 0%, 100% { opacity: 0.15; transform: translateY(4px); } 50% { opacity: 0.8; transform: translateY(-3px); } }
+}
+
+/* ---- The brand page ---- */
+/* The finished logo and its four lines stand still by default; the film is added on top. */
+.story-stage { position: relative; padding: 4rem 1.25rem 6rem; }
+.story-art { display: block; width: 100%; height: 22rem; }
+@media (prefers-reduced-motion: reduce), (scripting: none) { .story-art .things, .story-art .story-brackets { display: none; } }
+.story-lines { display: grid; gap: 3rem; text-align: center; }
+.story-dot { transition: fill 0.15s; }
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  .story { height: 480vh; }
+  .story-stage { position: sticky; top: 0; height: 100vh; height: 100svh; padding: 0; overflow: hidden; }
+  .story-art { position: absolute; inset: 0; height: 100%; }
+  .story-dot:not(.found) { fill: var(--land-paper); }
+  .story-lines li { position: absolute; inset-inline: 1.25rem; bottom: 9vh; opacity: 0; }
+  main .story-lines h2.display { animation: none; }
+
+  .plan .draw { stroke-dasharray: 1; transition: stroke-dashoffset 0.8s calc(var(--n) * 70ms) var(--search); }
+  .plan:not(.seen) .draw { stroke-dashoffset: 1; }
+  .plan .fill-in { transition: opacity 0.5s 0.35s; }
+  .plan:not(.seen) .fill-in { opacity: 0.06; }
+  .plan .point { transform-origin: 48px 48px; transition: scale 0.6s 1.1s var(--lock); }
+  .plan:not(.seen) .point { scale: 0; }
+}
+.pace .green { opacity: 0; }
+.pace-1 .green { opacity: 1; }
+.pace-1 .frame-in { stroke: var(--land-lock); }
+@media (prefers-reduced-motion: no-preference) {
+  .paces.seen .pace-0 .blurry { animation: soft 2.8s infinite var(--search); }
+  .paces.seen .pace-0 .frame-in { animation: seek 2.8s infinite var(--search); }
+  .paces.seen .pace-1 .frame-in { animation: snap 2.8s infinite; }
+  .paces.seen .pace-1 .green { animation: snap-dot 2.8s infinite; }
+  @keyframes soft { 0%, 100% { filter: blur(11px); transform: translateX(-9px); } 40% { filter: blur(1px); transform: translateX(5px); } 70% { filter: blur(7px); transform: translateX(-3px); } }
+  @keyframes seek { 0%, 100% { transform: scale(1.3); } 40% { transform: scale(0.88) translateX(4px); } 70% { transform: scale(1.12); } }
+  @keyframes snap { 0%, 22% { transform: scale(1.25); stroke: color-mix(in srgb, var(--land-paper) 80%, transparent); } 30%, 90% { transform: none; stroke: var(--land-lock); } 100% { transform: scale(1.25); stroke: color-mix(in srgb, var(--land-paper) 80%, transparent); } }
+  @keyframes snap-dot { 0%, 27% { opacity: 0; scale: 0.8; } 32%, 90% { opacity: 1; scale: 1; } 100% { opacity: 0; } }
+
+  .swatch { transition: flex-grow 0.6s var(--hold); }
+  @media (hover: hover) and (min-width: 64rem) { .swatch:is(:hover, :focus-visible) { flex-grow: 11; } }
+  .card-back, .card-front, .cap-mark, .app-icon { transition: transform 0.7s var(--hold); }
+}
+.card-back { transform: translate(5%, -9%) rotate(7deg); }
+.card-front { transform: translate(-3%, 5%) rotate(-3deg); }
+@media (hover: hover) {
+  li:hover > .cards .card-back { transform: translate(9%, -20%) rotate(13deg); }
+  li:hover > .cards .card-front { transform: translate(-4%, 9%) rotate(-5deg); }
+  li:hover .cap-mark { transform: rotate(180deg); } /* half a turn, and it is the same mark */
+  li:hover > .app-icon { transform: scale(1.08); }
+}
