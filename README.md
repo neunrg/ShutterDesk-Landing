@@ -22,10 +22,11 @@ npm run typecheck
 
 Any other host works too: it is a folder of files. `public/_headers` is read by Cloudflare and Netlify.
 
-### GitHub Pages
+### GitHub Pages (where it is live now)
 
-https://neunrg.github.io/ShutterDesk-Landing/ is served from the branch `gh-pages`. `npm run pages` builds the site into `dist-pages/` with
-the addresses that folder needs (`scripts/pages.mjs`); the content of `dist-pages/` is what goes on that branch. A push to `main` alone does not change it.
+https://shutterdesk.in is served from the branch `gh-pages`, which holds the content of `dist/` after `npm run build`. A push to `main` alone
+does not change the site. `public/CNAME` names the domain and `public/.nojekyll` lets GitHub serve `_astro/`: keep both. The DNS is at BigRock.
+GitHub does not read `public/_headers`.
 
 ## What to change where
 

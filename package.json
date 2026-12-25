@@ -9,7 +9,6 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/check.mjs",
-    "pages": "npm run build && node scripts/pages.mjs",
     "preview": "astro preview",
     "typecheck": "astro check",
     "share": "node scripts/share.mjs"
