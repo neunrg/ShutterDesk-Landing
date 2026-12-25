@@ -1,0 +1,1 @@
+document.querySelectorAll(`[data-copy]`).forEach(e=>e.addEventListener(`click`,async()=>{let t=e.querySelector(`[data-said]`),n=e.dataset.copy;try{await navigator.clipboard.writeText(n),t.textContent=`Copied`}catch{t.textContent=n}setTimeout(()=>{t.textContent=n},1400)}));
