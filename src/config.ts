@@ -22,5 +22,5 @@ export const GA_ID: string = '';
 /** Only the content of the meta tag. Not needed when the domain is verified through DNS. */
 export const GOOGLE_VERIFICATION: string = '';
 export const BING_VERIFICATION: string = '';
-/** Our own profiles. Footer and search engines read it. */
-export const SOCIAL: Array<[string, string]> = [['Instagram', 'https://www.instagram.com/shutter_desk/']];
+/** Our own profiles: name, address, and the words of the link. Footer, contact page and search engines read it. */
+export const SOCIAL: Array<[string, string, string]> = [['Instagram', 'https://www.instagram.com/shutter_desk/', '@shutter_desk']];

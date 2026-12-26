@@ -1,9 +1,9 @@
 ---
-import { CITY, PHONE, PHONE_SHOWN, REGION, SITE } from '../config.ts';
+import { CITY, PHONE, PHONE_SHOWN, REGION, SITE, SOCIAL } from '../config.ts';
 import { CONTACT } from '../words.ts';
 import { graph, id, ORG, trail, WEBSITE } from '../seo.ts';
 import Button from '../components/Button.astro';
-import Icon from '../components/Icon.astro';
+import Icon, { ICONS } from '../components/Icon.astro';
 import Opening from '../components/Opening.astro';
 import Page from '../layouts/Page.astro';
 const data = graph(ORG, WEBSITE, trail(['Contact', '/contact/']), { '@type': 'ContactPage', '@id': `${SITE}/contact/#page`, url: `${SITE}/contact/`, name: CONTACT.title, description: CONTACT.description, about: id('org'), isPartOf: id('site'), inLanguage: 'en-IN' });
@@ -16,6 +16,7 @@ const data = graph(ORG, WEBSITE, trail(['Contact', '/contact/']), { '@type': 'Co
       <div class="mt-10 flex flex-wrap gap-3">
         <Button href={`tel:${PHONE}`}><Icon name="phone" /> Call</Button>
         <Button href={`https://wa.me/${PHONE.slice(1)}`} look="line"><Icon name="chat" /> WhatsApp</Button>
+        {SOCIAL.map(([name, address, shown]) => <Button href={address} look="line">{name in ICONS && <Icon name={name as keyof typeof ICONS} />} <span class="sr-only">{name}</span> {shown}</Button>)}
       </div>
       <address class="mt-14 text-lg text-muted-foreground not-italic">{CITY}, {REGION}, India</address>
     </div>
