@@ -1,0 +1,1 @@
+var e=`https://shutter-desk-visits.neunrgtech.workers.dev/visit`;export{e as t};
