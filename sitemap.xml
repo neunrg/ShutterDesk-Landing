@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  <url><loc>https://shutterdesk.in/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://shutterdesk.in/og.png</image:loc></image:image></url>
-  <url><loc>https://shutterdesk.in/about/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://shutterdesk.in/contact/</loc><lastmod>2026-12-25</lastmod></url>
-  <url><loc>https://shutterdesk.in/brand/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://shutterdesk.in/brand/logo-horizontal-light-bg.png</image:loc></image:image><image:image><image:loc>https://shutterdesk.in/brand/mark-light-bg.png</image:loc></image:image></url>
+  <url><loc>https://shutterdesk.in/</loc><image:image><image:loc>https://shutterdesk.in/og.png</image:loc></image:image></url>
+  <url><loc>https://shutterdesk.in/about/</loc></url>
+  <url><loc>https://shutterdesk.in/contact/</loc></url>
+  <url><loc>https://shutterdesk.in/privacy/</loc><lastmod>2026-12-26</lastmod></url>
+  <url><loc>https://shutterdesk.in/brand/</loc><image:image><image:loc>https://shutterdesk.in/brand/logo-horizontal-light-bg.png</image:loc></image:image><image:image><image:loc>https://shutterdesk.in/brand/mark-light-bg.png</image:loc></image:image></url>
   <url><loc>https://shutterdesk.in/blog/</loc><lastmod>2026-12-25</lastmod></url>
   <url><loc>https://shutterdesk.in/blog/2027-wedding-dates-for-photographers/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://shutterdesk.in/og/2027-wedding-dates-for-photographers.png</image:loc></image:image></url>
   <url><loc>https://shutterdesk.in/blog/dpdp-act-photographers-client-photos/</loc><lastmod>2026-12-25</lastmod><image:image><image:loc>https://shutterdesk.in/og/dpdp-act-photographers-client-photos.png</image:loc></image:image></url>

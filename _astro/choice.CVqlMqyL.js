@@ -1,0 +1,1 @@
+var e=e=>{try{return localStorage.getItem(e)}catch{return null}},t=(e,t)=>{try{return t===null?localStorage.removeItem(e):localStorage.setItem(e,t),!0}catch{return!1}},n=`uncounted`,r=`statistics`,i=navigator,a=i.globalPrivacyControl===!0||i.doNotTrack===`1`,o=()=>!a&&!navigator.webdriver&&e(`uncounted`)===null;export{o as a,t as i,n,e as o,a as r,r as t};
