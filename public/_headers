@@ -1,6 +1,6 @@
-# Read by Cloudflare (Pages and Workers) and Netlify.
+# Read by Cloudflare (Pages and Workers) and Netlify. The rest of the security policy is in src/layouts/Page.astro.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+  Content-Security-Policy: frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin

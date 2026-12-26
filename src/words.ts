@@ -3,8 +3,8 @@
 import { TRIAL_DAYS } from './config.ts';
 
 export const NAME = 'Shutter Desk';
-export const TITLE = 'Photography Studio Management Software | Shutter Desk';
-export const DESCRIPTION = `Photography studio software for India. No lost leads, double bookings, late albums or forgotten balances. Free for ${TRIAL_DAYS} days, nothing to pay.`;
+export const TITLE = 'Shutter Desk: Photography Studio Management Software';
+export const DESCRIPTION = `Shutter Desk is photography studio software for India. No lost leads, double bookings, late albums or forgotten balances. Free for ${TRIAL_DAYS} days, nothing to pay.`;
 export const HEADLINE = 'Photography studio software that forgets nothing';
 
 export const NAV: Array<[string, string]> = [
@@ -34,6 +34,14 @@ export const BRAND = {
   description: 'The thinking behind the Shutter Desk logo: two shutter blades, one point in focus. See how it is built and how it moves, and download the logo files.',
   headline: 'Everything moves. One point holds',
   intro: 'That is a photograph. It is also a good day in a studio, and it is the whole idea of our logo.',
+};
+
+export const PRIVACY = {
+  title: 'Privacy on shutterdesk.in | Shutter Desk',
+  description: 'What the Shutter Desk website knows about a visit, what it does not, who helps us run it, and how to be left out or ask a question. In plain words.',
+  headline: 'What this website knows about you',
+  intro: 'Little, and we would like to keep it that way. This page is about shutterdesk.in.',
+  changed: '2026-12-26',
 };
 
 export const CONTACT = {

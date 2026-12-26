@@ -1,0 +1,21 @@
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "shutter-desk-visits",
+  "main": "index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "vars": {
+    "SITE": "https://shutterdesk.in",
+    "SITE_NAME": "Shutter Desk",
+    "TIME_ZONE": "Asia/Kolkata",
+    "ALERTS_PER_HOUR": "60",
+    "DAILY_SUMMARY": "off",
+    "TELEGRAM_API": "https://api.telegram.org"
+  },
+  "durable_objects": { "bindings": [{ "name": "DESK", "class_name": "Desk" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Desk"] }],
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "7301", "simple": { "limit": 10, "period": 60 } }],
+  "triggers": { "crons": ["30 3 * * *"] }
+}

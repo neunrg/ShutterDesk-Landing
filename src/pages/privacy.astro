@@ -1,0 +1,57 @@
+---
+// Says what happens on this website, and only that. What it says follows the switches in src/config.ts.
+import { APP, CITY, GA_ID, PHONE, PHONE_SHOWN, REGION, SITE, VISITS } from '../config.ts';
+import { NAME, PRIVACY } from '../words.ts';
+import { graph, id, ORG, trail, WEBSITE } from '../seo.ts';
+import Opening from '../components/Opening.astro';
+import Page from '../layouts/Page.astro';
+const counted = Boolean(VISITS || GA_ID);
+const data = graph(ORG, WEBSITE, trail(['Privacy', '/privacy/']), { '@type': 'WebPage', '@id': `${SITE}/privacy/#page`, url: `${SITE}/privacy/`, name: PRIVACY.title, description: PRIVACY.description, about: id('org'), isPartOf: id('site'), inLanguage: 'en-IN' });
+---
+<Page title={PRIVACY.title} description={PRIVACY.description} data={data}>
+  <Opening title={PRIVACY.headline} intro={PRIVACY.intro} />
+  <div class="bg-card">
+    <div class="prose mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28 [&>*]:max-w-2xl">
+      <h2>What we do not do</h2>
+      <p>This website has no form, no account and no advertising. We do not sell or rent anything about you.</p>
+
+      {VISITS && <Fragment>
+        <h2>Counting visits</h2>
+        <p>When a visit begins, the page sends one short message to our own counter, and we get a note that somebody came. It says:</p>
+        <ul>
+          <li>which page was opened first, and when</li>
+          <li>the website you came from, by name only, and the campaign in the link if there was one</li>
+          <li>the kind of device and browser</li>
+          <li>the country and region, as Cloudflare estimates them from the connection</li>
+        </ul>
+        <p>It does not say who you are. The counter uses your IP address for a moment, to stop abuse, and we do not store it or put it in the note. The note reaches us through Telegram. The counter forgets the number of a visit after a day and keeps daily totals for about five weeks. Your browser remembers when it was last here, so that a visit is counted once.</p>
+      </Fragment>}
+
+      {GA_ID && <Fragment>
+        <h2>Google Analytics</h2>
+        <p>Only if you say yes. Then Google sets cookies whose names begin with “_ga” and tells us which pages are read, from where people come, and whether they press “Start free trial” or contact us. If you say no, nothing is loaded from Google and the website works the same.</p>
+      </Fragment>}
+
+      {counted && <Fragment>
+        <h2 id="counting">Your choice</h2>
+        <p>One press, and this browser is left out from now on. We also leave out every browser that asks websites not to track it.</p>
+        <p id="uncount-state" role="status" class="font-semibold"></p>
+        <button type="button" id="uncount" hidden class="inline-flex h-12 items-center rounded-control border border-current/25 px-6 text-base font-semibold hover:border-current/60">Do not count this browser</button>
+        <script>import '../scripts/privacy.ts';</script>
+      </Fragment>}
+
+      <h2>Who carries the website</h2>
+      <p>The pages are delivered by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages" rel="noopener">records the IP address of visitors</a> to keep its service safe. The letters and pictures come from the same place, not from anybody else.</p>
+
+      <h2>When you call or write</h2>
+      <p>We use your number and your message to answer you. If you write on WhatsApp, its own terms apply too.</p>
+
+      <h2>The app is a separate place</h2>
+      <p>“Start free trial” and “Sign in” take you to the {NAME} app at {new URL(APP).hostname}. This page is about the website only, not about what you enter in the app.</p>
+
+      <h2>Ask us</h2>
+      <p>To ask what we hold about you, to have it corrected or deleted, or to complain, call or message <a href={`tel:${PHONE}`}>{PHONE_SHOWN}</a>. {NAME}, {CITY}, {REGION}, India.</p>
+      <p>Last changed on <time datetime={PRIVACY.changed}>{new Date(PRIVACY.changed).toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })}</time>.</p>
+    </div>
+  </div>
+</Page>

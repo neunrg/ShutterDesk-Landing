@@ -1,5 +1,5 @@
 ---
-import { CITY, PHONE, PHONE_SHOWN, REGION, SIGN_IN } from '../config.ts';
+import { CITY, PHONE, PHONE_SHOWN, REGION, SIGN_IN, SOCIAL } from '../config.ts';
 import { NAME, NAV } from '../words.ts';
 ---
 <footer data-theme="dark" class="overflow-hidden bg-ink text-foreground shadow-[0_1px_0_var(--land-ink)]">
@@ -7,7 +7,7 @@ import { NAME, NAV } from '../words.ts';
     <div class="flex flex-wrap items-start justify-between gap-x-16 gap-y-10">
       <p class="text-lg leading-8">{CITY}, {REGION}, India<br /><a href={`tel:${PHONE}`} class="rounded-control tabular-nums hover:text-muted-foreground">{PHONE_SHOWN}</a></p>
       <ul class="grid grid-cols-2 gap-x-12 gap-y-3 text-[15px] text-muted-foreground sm:grid-cols-3">
-        {[...NAV, ['/#questions', 'Questions'], ['/brand/', 'Brand'], [SIGN_IN, 'Sign in']].map(([href, label]) => <li><a href={href} class="rounded-control hover:text-foreground">{label}</a></li>)}
+        {[...NAV, ['/#questions', 'Questions'], ['/brand/', 'Brand'], ['/privacy/', 'Privacy'], ...SOCIAL.map(([name, address]) => [address, name]), [SIGN_IN, 'Sign in']].map(([href, label]) => <li><a href={href} class="rounded-control hover:text-foreground">{label}</a></li>)}
       </ul>
     </div>
     <p class="mt-14 text-sm text-muted-foreground sm:mt-20">© {new Date().getFullYear()} {NAME}. Studio management software for photographers and filmmakers in India.</p>

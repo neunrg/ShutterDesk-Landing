@@ -1,6 +1,7 @@
 # Shutter Desk: the website
 
-The public site of Shutter Desk, for **shutterdesk.in**: front page, About, Contact and a blog. Static files, no server, no tracking.
+The public site of Shutter Desk, for **shutterdesk.in**: front page, About, Contact, Privacy and a blog. Static files, no server.
+Visitor alerts on Telegram and Google Analytics are built in and off (`src/config.ts`).
 The app is another repository (`../studio-orbit` on the owner's computer); this one only links to it and needs nothing from it.
 
 ```bash
@@ -9,6 +10,7 @@ npm run dev        # http://localhost:4321
 npm run build      # writes dist/ and checks it (scripts/check.mjs)
 npm run preview    # the built page
 npm run typecheck
+npm test           # the rules of the visitor alerts
 ```
 
 ## Going live (Cloudflare)
@@ -26,7 +28,8 @@ Any other host works too: it is a folder of files. `public/_headers` is read by 
 
 https://shutterdesk.in is served from the branch `gh-pages`, which holds the content of `dist/` after `npm run build`. A push to `main` alone
 does not change the site. `public/CNAME` names the domain and `public/.nojekyll` lets GitHub serve `_astro/`: keep both. The DNS is at BigRock.
-GitHub does not read `public/_headers`.
+GitHub does not read `public/_headers`, so the content security policy is in the page (`src/layouts/Page.astro`).
+After publishing, `npm run indexnow` tells Bing and others what changed.
 
 ## What to change where
 
@@ -40,6 +43,11 @@ GitHub does not read `public/_headers`.
 | Preview pictures for WhatsApp and others | `npm run share` draws them from the titles (`scripts/share.mjs`, needs Chrome or Edge) |
 
 The trial length is also set in the app (Admin → Pricing & trial). Change both.
+
+## Documents
+
+- [SEO audit](docs/SEO_AUDIT.md), [keywords](docs/SEO_KEYWORD_RESEARCH.md), [plan and monthly review](docs/SEO_IMPLEMENTATION_PLAN.md), [QA report and your steps](docs/SEO_QA_REPORT.md)
+- [Visitor alerts on Telegram](docs/VISITOR_TRACKING_TELEGRAM.md): the worker in `worker/`, how to switch it on
 
 ## Rules of the owner
 

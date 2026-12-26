@@ -35,7 +35,7 @@ Then comes the long gap. With Venus not visible and Chaturmas under way, the cal
 1. **January.** Mark the 28 weekend dates and the run in May. Ask your regular crew now which of those they can hold for you.
 2. **February and March.** For every May and June booking, write down the names, not just "two cinematographers". A role without a name is a problem saved for later.
 3. **April.** Agree with your editors on the order of work for summer. Tell each family a delivery date you can keep in a month with 18 wedding dates.
-4. **August to October.** Finish what is owed. Follow up balances. Refresh the portfolio. Meet the November couples.
+4. **August to October.** Finish what is owed. Follow up balances, and [the GST on advances](/blog/gst-for-photographers-india/). Refresh the portfolio. Meet the November couples.
 5. **From 10 November.** Eighteen dates in five weeks, eleven of them in November.
 
 ## Check the date with the family

@@ -13,3 +13,14 @@ export const PHONE = '+917574996656';
 export const PHONE_SHOWN = '75 74 99 66 56';
 export const CITY = 'Rajkot';
 export const REGION = 'Gujarat';
+
+// ---- Services. Each one is off, and leaves nothing on the page, while its value is empty. ----
+/** Where a visit is reported (worker/, docs/VISITOR_TRACKING_TELEGRAM.md). Fill it in after the worker is deployed. */
+export const VISITS: string = ''; // 'https://shutter-desk-visits.neunrgtech.workers.dev/visit'
+/** Google Analytics 4, "G-…". It loads only for a visitor who agrees. */
+export const GA_ID: string = '';
+/** Only the content of the meta tag. Not needed when the domain is verified through DNS. */
+export const GOOGLE_VERIFICATION: string = '';
+export const BING_VERIFICATION: string = '';
+/** Our own profiles. Footer and search engines read it. */
+export const SOCIAL: Array<[string, string]> = [['Instagram', 'https://www.instagram.com/shutter_desk/']];

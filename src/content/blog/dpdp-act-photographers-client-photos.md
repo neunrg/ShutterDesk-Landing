@@ -30,7 +30,7 @@ There is an exception for what a person does for a **personal or domestic purpos
 
 **1. Say what you collect and why.** The request for consent must come with a clear notice: what data, for what purpose, how to withdraw, how to complain. One short paragraph with your quotation is a good start.
 
-**2. Ask separately for your portfolio.** Shooting a wedding and showing it on Instagram are two purposes. Ask for the second one on its own, and let people say no without losing the first. If they change their mind later, the law wants withdrawing to be about as easy as agreeing was.
+**2. Ask separately for your portfolio.** [Owning the copyright](/blog/who-owns-wedding-photos-india/) is not enough. Shooting a wedding and showing it on Instagram are two purposes. Ask for the second one on its own, and let people say no without losing the first. If they change their mind later, the law wants withdrawing to be about as easy as agreeing was.
 
 **3. Take special care with children.** A child is anyone under 18. The Act asks for the verifiable consent of a parent before their data is used. If you shoot newborns, birthdays or schools, this one is for you.
 

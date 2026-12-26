@@ -50,7 +50,7 @@ An example. You agree on 1,00,000 rupees plus GST for a shoot in May. In January
 - If the 30,000 is **without** GST, the tax on it is 5,400 rupees, and it belongs in January's return.
 - If the 30,000 already **includes** GST, the tax inside it is about 4,576 rupees (30,000 × 18 ÷ 118).
 
-So the way your quotation is worded matters. "Plus GST" and "including GST" are different promises, and the difference on a big booking is large enough to spoil a friendship. Write one of them, clearly, every time.
+So the way your quotation is worded matters. "Plus GST" and "including GST" are different promises, and the difference on a big booking is large enough to spoil a friendship. Write one of them, clearly, every time, next to [who owns the photographs](/blog/who-owns-wedding-photos-india/), the other line people argue about later.
 
 A registered studio also gives the client a **receipt voucher** for the advance. The full invoice follows, within 30 days of finishing the service.
 

@@ -5,7 +5,8 @@ import body from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2
 import display from '@fontsource-variable/host-grotesk/files/host-grotesk-latin-wght-normal.woff2?url';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
-import { SITE } from '../config.ts';
+import Statistics from '../components/Statistics.astro';
+import { BING_VERIFICATION, GA_ID, GOOGLE_VERIFICATION, SITE, VISITS } from '../config.ts';
 import { HEADLINE, NAME } from '../words.ts';
 interface Props {
   title: string;
@@ -17,16 +18,25 @@ interface Props {
   indexed?: boolean;
 }
 const { title, description, data, image = '/og.png', imageAlt = `${NAME}: ${HEADLINE}`, published, indexed = true } = Astro.props;
+// In the page and not only in public/_headers, because GitHub Pages sends no headers of ours.
+const google = GA_ID && ' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com';
+const policy = [
+  "default-src 'self'", `script-src 'self'${GA_ID && ' https://www.googletagmanager.com'}`, "style-src 'self' 'unsafe-inline'", `img-src 'self' data:${google}`,
+  `connect-src 'self'${VISITS && ` ${new URL(VISITS).origin}`}${google}`, "base-uri 'self'", "form-action 'self'", "object-src 'none'",
+].join('; ');
 const address = SITE + Astro.url.pathname.replace(/\/?$/, '/');
 ---
 <!doctype html>
 <html lang="en-IN" data-theme="light">
   <head>
     <meta charset="utf-8" />
+    {import.meta.env.PROD && <meta http-equiv="content-security-policy" content={policy} />}
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content={indexed ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex'} />
+    {GOOGLE_VERIFICATION && <meta name="google-site-verification" content={GOOGLE_VERIFICATION} />}
+    {BING_VERIFICATION && <meta name="msvalidate.01" content={BING_VERIFICATION} />}
     {indexed && <Fragment>
       <link rel="canonical" href={address} />
       <meta property="og:type" content={published ? 'article' : 'website'} />
@@ -59,5 +69,7 @@ const address = SITE + Astro.url.pathname.replace(/\/?$/, '/');
     <main id="main" class="flex-1"><slot /></main>
     <Footer />
     <script>import '../scripts/page.ts';</script>
+    {VISITS && <script>import '../scripts/visit.ts';</script>}
+    {GA_ID && <Fragment><Statistics /><script>import '../scripts/statistics.ts';</script></Fragment>}
   </body>
 </html>

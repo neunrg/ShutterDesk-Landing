@@ -57,4 +57,4 @@ Drones other than nano need third party insurance. Someone hurt by a falling dro
 5. Does the local police station want to be told? In some districts it does, above all around elections, festivals and VIP visits.
 6. What does the client get if the drone cannot fly, because of wind, permission or a power line?
 
-Write the answer to the last one into your quotation. "Drone, if permission and weather allow" is one short line, and it saves one very long phone call.
+Write the answer to the last one into your quotation. "Drone, if permission and weather allow" is one short line, and it saves one very long phone call. While you are there, check that it also says [whether GST is inside the price](/blog/gst-for-photographers-india/).

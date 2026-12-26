@@ -4,6 +4,8 @@
 @import './motion.css';
 @source not '../../previous';
 @source not '../../README.md';
+@source not '../../docs';
+@source not '../../worker';
 
 /* What Tailwind classes cannot say. Colours come from theme.css. */
 @layer base {

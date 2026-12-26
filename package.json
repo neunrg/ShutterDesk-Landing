@@ -11,7 +11,9 @@
     "build": "astro build && node scripts/check.mjs",
     "preview": "astro preview",
     "typecheck": "astro check",
-    "share": "node scripts/share.mjs"
+    "share": "node scripts/share.mjs",
+    "test": "node --test worker/*.test.js",
+    "indexnow": "node scripts/indexnow.mjs"
   },
   "dependencies": {
     "@fontsource-variable/host-grotesk": "^6.0.0",
