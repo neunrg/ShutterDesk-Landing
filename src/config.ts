@@ -15,8 +15,8 @@ export const CITY = 'Rajkot';
 export const REGION = 'Gujarat';
 
 // ---- Services. Each one is off, and leaves nothing on the page, while its value is empty. ----
-/** Where a visit is reported (worker/, docs/VISITOR_TRACKING_TELEGRAM.md). Fill it in after the worker is deployed. */
-export const VISITS: string = ''; // 'https://shutter-desk-visits.neunrgtech.workers.dev/visit'
+/** Where a visit is reported (worker/, docs/VISITOR_TRACKING_TELEGRAM.md). */
+export const VISITS: string = 'https://shutter-desk-visits.neunrgtech.workers.dev/visit';
 /** Google Analytics 4, "G-…". It loads only for a visitor who agrees. */
 export const GA_ID: string = '';
 /** Only the content of the meta tag. Not needed when the domain is verified through DNS. */

@@ -1,7 +1,7 @@
 # Shutter Desk: the website
 
 The public site of Shutter Desk, for **shutterdesk.in**: front page, About, Contact, Privacy and a blog. Static files, no server.
-Visitor alerts on Telegram and Google Analytics are built in and off (`src/config.ts`).
+Visitor alerts on Telegram are on, Google Analytics is built in and off (`src/config.ts`).
 The app is another repository (`../studio-orbit` on the owner's computer); this one only links to it and needs nothing from it.
 
 ```bash

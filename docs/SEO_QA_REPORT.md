@@ -1,6 +1,6 @@
 # QA report, 26 December 2026
 
-The tests below ran on the built files on this computer, before publishing. Visitor alerts and Analytics are published but off.
+The tests below ran on the built files on this computer, before publishing. Visitor alerts are on; Analytics is published but off.
 
 ## Done
 
@@ -27,7 +27,7 @@ The `h1` was left alone: it holds the main search phrase, and the name stands ri
 | Speed, front page, slow phone in the lab | LCP 1.2 s, CLS 0 (live before: 1.3 s, 0) |
 | Look at 390 and 1280 px wide, front page; privacy at 1280 | Good, console clean |
 | Live site: robots, sitemap, 404 status, `www` redirect | Pass |
-| Live site: http to https | **Fail**, see below |
+| Live site: http to https | Failed at first; 301 since 26 December 2026 |
 | Worker configuration (`wrangler deploy --dry-run`) | Pass |
 
 End to end, 32 of 32: real Chrome, the real Workers runtime on this computer, a stand-in for Telegram.
@@ -44,7 +44,6 @@ End to end, 32 of 32: real Chrome, the real Workers runtime on this computer, a 
 
 ## Not tested, needs your accounts
 
-- A real Telegram message, and the worker on Cloudflare.
 - Google Analytics receiving data. Google's script was replaced by an empty one in the test.
 - Search Console, Bing, IndexNow. No account was opened or changed.
 - INP and Core Web Vitals of real visitors: Google has no data for the site yet.
@@ -53,8 +52,8 @@ End to end, 32 of 32: real Chrome, the real Workers runtime on this computer, a 
 ## Your steps, in order
 
 1. **Publish:** done on 26 December 2026 (branch `gh-pages`).
-2. **HTTPS:** GitHub → repository → Settings → Pages → tick **Enforce HTTPS**. Check: `curl -I http://shutterdesk.in/` shows 301.
-3. **Telegram:** [VISITOR_TRACKING_TELEGRAM.md](VISITOR_TRACKING_TELEGRAM.md).
+2. **HTTPS:** done on 26 December 2026. It was: GitHub → repository → Settings → Pages → tick **Enforce HTTPS**. Check: `curl -I http://shutterdesk.in/` shows 301.
+3. **Telegram:** on. Leave your own browsers out on `/privacy/`: [VISITOR_TRACKING_TELEGRAM.md](VISITOR_TRACKING_TELEGRAM.md).
 4. **Google Search Console:** search.google.com/search-console → Add property → **Domain** → `shutterdesk.in`. Copy the TXT record to BigRock → DNS management. Verify. Then Sitemaps → `sitemap.xml`. Then URL inspection of `https://shutterdesk.in/` → Request indexing; also `/about/` and the two strongest articles. (Without DNS: "URL prefix", HTML tag, its content in `GOOGLE_VERIFICATION`.)
 5. **Bing:** bing.com/webmasters → import from Search Console. (Or `BING_VERIFICATION`.)
 6. **IndexNow:** after publishing, `npm run indexnow`. Later only for changed pages: `npm run indexnow -- /blog/`.
@@ -72,5 +71,4 @@ End to end, 32 of 32: real Chrome, the real Workers runtime on this computer, a 
 
 - theshutterdesk.com may stay above us for the name for some time.
 - Please read the privacy page: it is a promise in your name.
-- `http://` stays open until step 2.
 - The app address does not carry the brand yet. The move to `app.shutterdesk.in` is prepared in the app's repository (branch `app-domain`) and waits for the domain's DNS at Cloudflare. Then change `APP` in `src/config.ts`.

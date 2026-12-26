@@ -1,13 +1,13 @@
 # Visitor alerts on Telegram
 
-The website is static, so a small Cloudflare Worker (`worker/`) receives the visit and holds the bot token. It uses the Cloudflare account that already runs the app, and nothing else. **It is off until you follow the steps below.**
+The website is static, so a small Cloudflare Worker (`worker/`) receives the visit and holds the bot token. It uses the Cloudflare account that already runs the app, and nothing else. **It is on since 26 December 2026.** To switch it off, empty `VISITS` in `src/config.ts` and publish.
 
 ```
 visitor's browser ── one short message a visit ──> worker shutter-desk-visits ──> Telegram
 src/scripts/visit.ts                               checks, counts, holds the token
 ```
 
-## Switch it on (about 20 minutes)
+## Set it up again, or with another bot (about 20 minutes)
 
 Run the commands in the project folder.
 
